@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213d">
+<title>Agent Finder</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--navy:#14213d;--gold:#c9a227;--gold-ink:#9a7a17;--cream:#f6f1e7;--paper:#fffdf8;--ink:#1a2233;--muted:#5d6577;--line:#e4d9c6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px 16px}
+h1{font:500 26px/1.1 Fraunces,Georgia,serif;margin:0 0 4px}
+header p{margin:0;color:#c9cfdc;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:16px}
+form{display:flex;gap:8px}
+input{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+button,.btn{font:600 15px Outfit,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#go{background:var(--gold);color:var(--navy);flex:none}
+.req{margin-top:10px}
+.req label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+#status{margin:14px 2px 8px;color:var(--muted);font-size:15px}
+#status b{color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.card h2{font:500 20px/1.2 Fraunces,Georgia,serif;margin:0 0 2px}
+.area{color:var(--muted);font-size:15px}
+.note{font-size:13px;color:var(--gold-ink);margin-top:2px}
+.dist{float:right;font-weight:600;color:var(--navy);font-size:15px;margin-left:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .btn{background:var(--navy);color:#fff;flex:1 1 30%}
+.acts .btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.phone{margin-top:6px;font-weight:500}
+#map{height:320px;border-radius:12px;border:1px solid var(--line);margin-top:6px;z-index:0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:16px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent Finder</h1>
+  <p>Search a city or ZIP to find who covers it.</p>
+</header>
+<main>
+  <form id="f" autocomplete="off">
+    <input id="q" type="search" placeholder="City, State or ZIP" enterkeyhint="search" aria-label="City or ZIP">
+    <button id="go" type="submit">Search</button>
+  </form>
+  <!-- PHONE FEATURES: the name box and the Text / Intro / Share buttons only appear once at least one agent has a phone number in Scribble. -->
+  <div class="req hide" id="reqWrap">
+    <label for="req">Requesting agent's first name (optional, for the intro text)</label>
+    <input id="req" type="text" placeholder="e.g. Mike" autocapitalize="words">
+  </div>
+  <div id="status"></div>
+  <div id="results"></div>
+  <div id="map"></div>
+</main>
+<footer id="foot"></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let shapes = [], map, layer, pin;
+
+// ---------- geometry ----------
+function inside(pt, ring){ // ray casting, [lng,lat]
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++){
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function milesToEdge(pt, ring){ // straight-line miles to nearest edge
+  const k = Math.cos(pt[1] * Math.PI / 180) * 69.17, m = 69.05;
+  const P = [pt[0] * k, pt[1] * m];
+  let best = Infinity;
+  for (let i = 0; i < ring.length - 1; i++){
+    const A = [ring[i][0] * k, ring[i][1] * m], B = [ring[i+1][0] * k, ring[i+1][1] * m];
+    const dx = B[0] - A[0], dy = B[1] - A[1], L = dx*dx + dy*dy;
+    let t = L ? ((P[0]-A[0])*dx + (P[1]-A[1])*dy) / L : 0;
+    t = Math.max(0, Math.min(1, t));
+    best = Math.min(best, Math.hypot(P[0] - A[0] - t*dx, P[1] - A[1] - t*dy));
+  }
+  return best;
+}
+
+// ---------- text templates ----------
+const firstName = n => n.includes(' + ') ? n.split(' ').slice(0, -1).join(' ') : n.split(' ')[0];
+const fmtPhone = p => p.length === 10 ? `${p.slice(0,3)}-${p.slice(3,6)}-${p.slice(6)}` : p;
+function directText(a, place){ return `Here's my ${place} agent: ${a.name}, ${fmtPhone(a.phone)}`; }
+function introText(a, place){
+  const req = $('req').value.trim(), fn = firstName(a.name);
+  return req
+    ? `${req}, meet ${a.name} - my incredible agent in the ${place} area. ${fn} - ${req} has a referral for you. I'll let you two connect!`
+    : `${a.name} - my incredible agent in the ${place} area. ${fn} - this agent has a referral for you. I'll let you two connect!`;
+}
+function vcard(a){
+  const parts = a.name.split(' ');
+  return ['BEGIN:VCARD','VERSION:3.0',`N:${parts.slice(1).join(' ')};${parts[0]};;;`,`FN:${a.name}`,
+    `TEL;TYPE=CELL:${fmtPhone(a.phone)}`,`NOTE:Real estate agent - ${a.area}`,'END:VCARD'].join('\r\n');
+}
+async function shareContact(a){
+  const file = new File([vcard(a)], a.name.replace(/[^A-Za-z0-9 ]/g,'').trim() + '.vcf', {type:'text/vcard'});
+  try {
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file]}); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(file), link = document.createElement('a');
+  link.href = url; link.download = file.name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+// ---------- rendering ----------
+function card(a, place, miles){
+  const has = !!a.phone, i = shapes.indexOf(a);
+  return `<div class="card">
+    ${miles != null ? `<span class="dist">${miles < 1 ? '<1' : Math.round(miles)} mi</span>` : ''}
+    <h2>${esc(a.name)}</h2>
+    <div class="area">Covers ${esc(a.area || 'area not named')}</div>
+    ${a.notes ? `<div class="note">${esc(a.notes)}</div>` : ''}
+    ${has ? `<div class="phone">${esc(fmtPhone(a.phone))}</div>
+    <div class="acts">
+      <a class="btn" href="sms:&body=${encodeURIComponent(directText(a, place))}">Text</a>
+      <a class="btn" data-intro="${i}" href="#">Intro</a>
+      <button class="btn alt" type="button" data-share="${i}">Share contact</button>
+    </div>` : ''}
+  </div>`;
+}
+let lastPlace = '';
+$('results').addEventListener('click', e => {
+  const s = e.target.closest('[data-share]'), it = e.target.closest('[data-intro]');
+  if (s) shareContact(shapes[+s.dataset.share]);
+  if (it) { e.preventDefault(); const a = shapes[+it.dataset.intro];
+    location.href = `sms:+1${a.phone}&body=${encodeURIComponent(introText(a, lastPlace))}`; }
+});
+
+function search(lat, lng, place){
+  lastPlace = place;
+  const pt = [lng, lat];
+  const hits = shapes.filter(s => inside(pt, s.ring));
+  let html;
+  if (hits.length){
+    const seen = new Set(), uniq = hits.filter(h => !seen.has(h.name + h.area) && seen.add(h.name + h.area));
+    $('status').innerHTML = `<b>${esc(place)}</b>: ${uniq.length === 1 ? '1 agent covers it' : uniq.length + ' agents cover it'}`;
+    html = uniq.map(a => card(a, place)).join('');
+  } else {
+    const byName = new Map();
+    for (const s of shapes){
+      const d = milesToEdge(pt, s.ring);
+      if (!byName.has(s.name) || byName.get(s.name).d > d) byName.set(s.name, {s, d});
+    }
+    const near = [...byName.values()].sort((x, y) => x.d - y.d).slice(0, 2);
+    $('status').innerHTML = `No agent covers <b>${esc(place)}</b>. Closest:`;
+    html = near.map(n => card(n.s, place, n.d)).join('');
+    hits.push(...near.map(n => n.s));
+  }
+  $('results').innerHTML = html;
+  drawMap(lat, lng, hits);
+}
+
+function drawMap(lat, lng, hits){
+  if (!window.L) return;
+  layer.eachLayer(l => l.setStyle(hits.includes(l._agent)
+    ? {color:'#9a7a17', fillColor:'#c9a227', fillOpacity:.45, weight:2}
+    : {color:'#14213d', fillColor:'#14213d', fillOpacity:.12, weight:1}));
+  if (pin) pin.remove();
+  pin = L.circleMarker([lat, lng], {radius:7, color:'#fff', weight:2, fillColor:'#d6322b', fillOpacity:1}).addTo(map);
+  const b = L.latLngBounds([[lat, lng]]);
+  hits.forEach(h => h.ring.forEach(([x, y]) => b.extend([y, x])));
+  map.fitBounds(b.pad(0.25), {maxZoom: 10});
+}
+
+// ---------- geocoding (OpenStreetMap) ----------
+async function geocode(q){
+  const zip = q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
+  const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&' +
+    (zip ? `postalcode=${zip[1]}&country=us` : `countrycodes=us,ca&q=${encodeURIComponent(q)}`);
+  const r = await fetch(url, {headers:{'Accept-Language':'en'}});
+  const j = await r.json();
+  if (!j.length) return null;
+  const a = j[0].address || {};
+  const town = a.city || a.town || a.village || a.hamlet || a.municipality || a.suburb || a.county;
+  const place = zip ? (town || zip[1]) : (j[0].name || town || q.split(',')[0].trim());
+  return {lat: +j[0].lat, lng: +j[0].lon, place};
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = $('q').value.trim();
+  if (!q) return;
+  $('q').blur();
+  $('status').textContent = 'Searching…';
+  $('results').innerHTML = '';
+  try {
+    const g = await geocode(q);
+    if (!g) { $('status').textContent = `Couldn't find "${q}". Try "City, ST" or a ZIP.`; return; }
+    search(g.lat, g.lng, g.place);
+  } catch (err) {
+    $('status').textContent = 'Search service did not respond. Check your connection and try again.';
+  }
+});
+
+// ---------- load data ----------
+fetch('agents.json?v=1').then(r => r.json()).then(d => {
+  shapes = d.features.map(f => ({...f.properties, ring: f.geometry.coordinates[0]}));
+  if (shapes.some(s => s.phone)) $('reqWrap').classList.remove('hide');
+  const n = new Set(shapes.map(s => s.name)).size;
+  $('foot').textContent = `${n} agents · ${shapes.length} coverage areas`;
+  if (window.L){
+    map = L.map('map', {scrollWheelZoom:false}).setView([39.5, -97], 3);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+    layer = L.featureGroup().addTo(map);
+    shapes.forEach(s => {
+      const p = L.polygon(s.ring.map(([x, y]) => [y, x]), {color:'#14213d', fillColor:'#14213d', fillOpacity:.12, weight:1});
+      p._agent = s;
+      p.bindTooltip(`${s.name} · ${s.area}`.replace(/[<>]/g, ''));
+      layer.addLayer(p);
+    });
+  }
+}).catch(() => { $('status').textContent = 'Could not load agent data.'; });
+}
+</script>
+</body>
+</html>
