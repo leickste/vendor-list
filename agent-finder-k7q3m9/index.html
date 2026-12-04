@@ -177,8 +177,42 @@ function drawMap(lat, lng, hits){
   map.fitBounds(b.pad(0.25), {maxZoom: 10});
 }
 
-// ---------- geocoding (OpenStreetMap) ----------
+// ---------- geocoding: built-in US city/ZIP list first, OpenStreetMap as backup ----------
+const STATES={alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',connecticut:'CT',delaware:'DE','district of columbia':'DC',florida:'FL',georgia:'GA',hawaii:'HI',idaho:'ID',illinois:'IL',indiana:'IN',iowa:'IA',kansas:'KS',kentucky:'KY',louisiana:'LA',maine:'ME',maryland:'MD',massachusetts:'MA',michigan:'MI',minnesota:'MN',mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV','new hampshire':'NH','new jersey':'NJ','new mexico':'NM','new york':'NY','north carolina':'NC','north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',pennsylvania:'PA','rhode island':'RI','south carolina':'SC','south dakota':'SD',tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',virginia:'VA',washington:'WA','west virginia':'WV',wisconsin:'WI',wyoming:'WY'};
+const ABBR=new Set(Object.values(STATES));
+let ZIP=null, CITY=null;
+const placesReady=fetch('places.txt?v=1').then(r=>r.text()).then(t=>{
+  ZIP=new Map(); CITY=new Map();
+  for(const line of t.split('\n')){
+    const [city,st,la,lo,zs]=line.split('|'); if(!zs) continue;
+    const lat=+la, lng=+lo, n=zs.split(',').length;
+    const key=city.toLowerCase(), list=CITY.get(key)||[];
+    list.push({city,st,lat,lng,n}); CITY.set(key,list);
+    for(const z of zs.split(',')){ const [zip,a,b]=z.split(':'); ZIP.set(zip,{city,lat:lat+(+a||0)/100,lng:lng+(+b||0)/100}); }
+  }
+}).catch(()=>{});
+const norm=s=>s.toLowerCase().replace(/\./g,'').replace(/^(st|saint|ft|fort|mt|mount)\s/,m=>({'st ':'saint ','ft ':'fort ','mt ':'mount '}[m]||m)).replace(/\s+/g,' ').trim();
+function localLookup(q){
+  if(!ZIP) return null;
+  const zip=q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
+  if(zip){ const z=ZIP.get(zip[1]); return z?{lat:z.lat,lng:z.lng,place:z.city}:null; }
+  let t=q.toLowerCase().replace(/,/g,' ').replace(/\s+/g,' ').trim(), st=null;
+  for(const [name,ab] of Object.entries(STATES)) if(t.endsWith(' '+name)){ st=ab; t=t.slice(0,-name.length-1); break; }
+  if(!st){ const m=t.match(/\s([a-z]{2})$/); if(m&&ABBR.has(m[1].toUpperCase())){ st=m[1].toUpperCase(); t=t.slice(0,-3); } }
+  const tries=[t.trim(), norm(t)];
+  for(const k of tries){
+    let list=CITY.get(k); if(!list) continue;
+    if(st) list=list.filter(c=>c.st===st);
+    if(!list.length) continue;
+    const c=list.reduce((a,b)=>b.n>a.n?b:a);
+    return {lat:c.lat,lng:c.lng,place:c.city};
+  }
+  return null;
+}
 async function geocode(q){
+  await Promise.race([placesReady, new Promise(r=>setTimeout(r,4000))]);
+  const hit=localLookup(q);
+  if(hit) return hit;
   const zip = q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
   const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&' +
     (zip ? `postalcode=${zip[1]}&country=us` : `countrycodes=us,ca&q=${encodeURIComponent(q)}`);
