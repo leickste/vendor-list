@@ -1,7 +1,7 @@
 [
   {"group": "Referral network", "name": "Agent Finder", "note": "Search a city, get the covering agent", "url": "https://vendors.leickhomes.com/agent-finder-k7q3m9/"},
   {"group": "Referral network", "name": "Scribble Map (View + Edit)", "note": "Agent Referral Network", "url": "https://www.scribblemaps.com/create#/id=AgentReferralNetwork&lat=39.87263528&lng=-97.19496343&z=4&t=sm_road"},
-  {"group": "Referral network", "name": "Google My Maps backup", "note": "ARN backup map (leickstephen@gmail.com)", "url": "https://www.google.com/maps/d/edit?mid=1GXfwm5DqQbjf3YCaPoB7lG_dLTnZkNw"},
+  {"group": "Referral network", "name": "Google Maps", "note": "ARN Backup Map", "url": "https://www.google.com/maps/d/edit?mid=1GXfwm5DqQbjf3YCaPoB7lG_dLTnZkNw"},
   {"group": "Client pages", "name": "Vendor List", "note": "vendors.leickhomes.com", "url": "https://vendors.leickhomes.com/"},
   {"group": "Client pages", "name": "VIP Page", "note": "Client landing page", "url": "https://vendors.leickhomes.com/vip/"},
   {"group": "Client pages", "name": "Linktree", "note": "linktr.ee/leickhomes", "url": "https://linktr.ee/leickhomes"}
