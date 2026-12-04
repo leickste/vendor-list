@@ -4,5 +4,6 @@
   {"group": "Referral network", "name": "Google Maps", "note": "ARN Backup Map", "url": "https://www.google.com/maps/d/edit?mid=1GXfwm5DqQbjf3YCaPoB7lG_dLTnZkNw"},
   {"group": "Client pages", "name": "Vendor List", "note": "vendors.leickhomes.com", "url": "https://vendors.leickhomes.com/"},
   {"group": "Client pages", "name": "VIP Page", "note": "Client landing page", "url": "https://vendors.leickhomes.com/vip/"},
-  {"group": "Client pages", "name": "Linktree", "note": "linktr.ee/leickhomes", "url": "https://linktr.ee/leickhomes"}
+  {"group": "Client pages", "name": "Linktree", "note": "linktr.ee/leickhomes", "url": "https://linktr.ee/leickhomes"},
+  {"group": "Client pages", "name": "Linktree Admin", "note": "Edit your Linktree links", "url": "https://linktr.ee/admin/links"}
 ]
