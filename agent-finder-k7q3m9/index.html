@@ -39,6 +39,12 @@ button,.btn{font:600 15px Outfit,system-ui,sans-serif;min-height:44px;padding:10
 .acts .btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
 .phone{margin-top:6px;font-weight:500}
 #map{height:320px;border-radius:12px;border:1px solid var(--line);margin-top:6px;z-index:0}
+#sug{list-style:none;margin:4px 0 0;padding:4px 0;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(20,33,61,.12)}
+#sug li{padding:11px 14px;cursor:pointer;font-size:16px}
+#sug li small{color:var(--muted);margin-left:6px}
+#sug li.on,#sug li:hover{background:var(--cream)}
+.sbox{position:relative}
+.sbox #sug{position:absolute;left:0;right:0;top:100%;z-index:1000}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:16px}
 .hide{display:none!important}
 </style>
@@ -49,10 +55,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:16px}
   <p>Search a city or ZIP to find who covers it.</p>
 </header>
 <main>
-  <form id="f" autocomplete="off">
+  <div class="sbox"><form id="f" autocomplete="off">
     <input id="q" type="search" placeholder="City, State or ZIP" enterkeyhint="search" aria-label="City or ZIP">
     <button id="go" type="submit">Search</button>
-  </form>
+  </form><ul id="sug" class="hide" role="listbox"></ul></div>
   <!-- PHONE FEATURES: the name box and the Text / Intro / Share buttons only appear once at least one agent has a phone number in Scribble. -->
   <div class="req hide" id="reqWrap">
     <label for="req">Requesting agent's first name (optional, for the intro text)</label>
@@ -188,9 +194,11 @@ const placesReady=fetch('places.txt?v=1').then(r=>r.text()).then(t=>{
     const lat=+la, lng=+lo, n=zs.split(',').length;
     const key=city.toLowerCase(), list=CITY.get(key)||[];
     list.push({city,st,lat,lng,n}); CITY.set(key,list);
-    for(const z of zs.split(',')){ const [zip,a,b]=z.split(':'); ZIP.set(zip,{city,lat:lat+(+a||0)/100,lng:lng+(+b||0)/100}); }
+    for(const z of zs.split(',')){ const [zip,a,b]=z.split(':'); ZIP.set(zip,{city,st,lat:lat+(+a||0)/100,lng:lng+(+b||0)/100}); }
   }
+  SUG=[...CITY.values()].flat().sort((a,b)=>b.n-a.n).map(c=>({c,k:c.city.toLowerCase()}));
 }).catch(()=>{});
+let SUG=[];
 const norm=s=>s.toLowerCase().replace(/\./g,'').replace(/^(st|saint|ft|fort|mt|mount)\s/,m=>({'st ':'saint ','ft ':'fort ','mt ':'mount '}[m]||m)).replace(/\s+/g,' ').trim();
 function localLookup(q){
   if(!ZIP) return null;
@@ -225,10 +233,45 @@ async function geocode(q){
   return {lat: +j[0].lat, lng: +j[0].lon, place};
 }
 
+// ---------- suggestions while typing ----------
+let sugItems=[], sugOn=-1;
+function suggest(){
+  const raw=$('q').value, q=raw.toLowerCase().trim();
+  sugItems=[]; sugOn=-1;
+  if(q.length>=2 && ZIP){
+    if(/^\d+$/.test(q)){
+      for(const [zip,z] of ZIP){ if(zip.startsWith(q)) sugItems.push({label:zip, sub:`${z.city}, ${z.st}`, value:zip}); if(sugItems.length>=6) break; }
+    } else {
+      let [name, st=''] = q.split(',').map(x=>x.trim());
+      name=name.replace(/\./g,''); const alt=norm(name);
+      for(const {c,k} of SUG){
+        if((k.startsWith(name)||k.startsWith(alt)) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
+        if(sugItems.length>=6) break;
+      }
+    }
+  }
+  const ul=$('sug');
+  ul.innerHTML=sugItems.map((it,i)=>`<li role="option" data-i="${i}">${esc(it.label)}<small>${esc(it.sub)}</small></li>`).join('');
+  ul.classList.toggle('hide', !sugItems.length);
+}
+function pick(i){ const it=sugItems[i]; if(!it) return; $('q').value=it.value; hideSug(); $('f').requestSubmit(); }
+function hideSug(){ $('sug').classList.add('hide'); sugItems=[]; sugOn=-1; }
+$('q').addEventListener('input', suggest);
+$('q').addEventListener('keydown', e=>{
+  if(!sugItems.length) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); sugOn=(sugOn+(e.key==='ArrowDown'?1:-1)+sugItems.length)%sugItems.length;
+    [...$('sug').children].forEach((li,i)=>li.classList.toggle('on',i===sugOn)); }
+  else if(e.key==='Enter'&&sugOn>=0){ e.preventDefault(); pick(sugOn); }
+  else if(e.key==='Escape') hideSug();
+});
+$('sug').addEventListener('pointerdown', e=>{ const li=e.target.closest('li'); if(li){ e.preventDefault(); pick(+li.dataset.i); } });
+$('q').addEventListener('blur', ()=>setTimeout(hideSug,150));
+
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const q = $('q').value.trim();
   if (!q) return;
+  hideSug();
   $('q').blur();
   $('status').textContent = 'Searching…';
   $('results').innerHTML = '';
