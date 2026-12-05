@@ -205,12 +205,24 @@ const placesReady=fetch('places.txt?v=2').then(r=>r.text()).then(t=>{
   }
   SUG=[...CITY.values()].flat().sort((a,b)=>b.n-a.n).map(c=>({c,k:c.city.toLowerCase()}));
 }).catch(()=>{});
-let SUG=[];
+let SUG=[], CTY=[];
+const CTYWORD=/\b(county|parish|borough)\b/i;
+const countiesReady=fetch('counties.txt?v=1').then(r=>r.text()).then(t=>{
+  CTY=t.split('\n').filter(Boolean).map(l=>{ const [name,st,la,lo]=l.split('|'); return {name,st,lat:+la,lng:+lo,k:name.toLowerCase()}; });
+}).catch(()=>{});
 const norm=s=>s.toLowerCase().replace(/\./g,'').replace(/^(st|saint|ft|fort|mt|mount)\s/,m=>({'st ':'saint ','ft ':'fort ','mt ':'mount '}[m]||m)).replace(/\s+/g,' ').trim();
 function localLookup(q){
   if(!ZIP) return null;
   const zip=q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
   if(zip){ const z=ZIP.get(zip[1]); return z?{lat:z.lat,lng:z.lng,place:z.city}:null; }
+  if(CTYWORD.test(q)){
+    let t=q.toLowerCase().replace(/,/g,' ').replace(/\s+/g,' ').trim(), st=null;
+    for(const [name,ab] of Object.entries(STATES)) if(t.endsWith(' '+name)){ st=ab; t=t.slice(0,-name.length-1); break; }
+    if(!st){ const m=t.match(/\s([a-z]{2})$/); if(m&&ABBR.has(m[1].toUpperCase())){ st=m[1].toUpperCase(); t=t.slice(0,-3); } }
+    t=t.trim().replace(/^(st|saint)\.? /,'st. ');
+    const hits=CTY.filter(c=>(c.k===t||c.k===t.replace(/^st\. /,'saint '))&&(!st||c.st===st));
+    if(hits.length) return {lat:hits[0].lat,lng:hits[0].lng,place:hits[0].name};
+  }
   let t=q.toLowerCase().replace(/,/g,' ').replace(/\s+/g,' ').trim(), st=null;
   for(const [name,ab] of Object.entries(STATES)) if(t.endsWith(' '+name)){ st=ab; t=t.slice(0,-name.length-1); break; }
   if(!st){ const m=t.match(/\s([a-z]{2})$/); if(m&&ABBR.has(m[1].toUpperCase())){ st=m[1].toUpperCase(); t=t.slice(0,-3); } }
@@ -225,7 +237,7 @@ function localLookup(q){
   return null;
 }
 async function geocode(q){
-  await Promise.race([placesReady, new Promise(r=>setTimeout(r,4000))]);
+  await Promise.race([Promise.all([placesReady,countiesReady]), new Promise(r=>setTimeout(r,4000))]);
   const hit=localLookup(q);
   if(hit) return hit;
   const zip = q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
@@ -248,6 +260,12 @@ function suggest(){
   if(q.length>=2 && ZIP){
     if(/^\d+$/.test(q)){
       for(const [zip,z] of ZIP){ if(zip.startsWith(q)) sugItems.push({label:zip, sub:`${z.city}, ${z.st}`, value:zip}); if(sugItems.length>=25) break; }
+    } else if(CTYWORD.test(q)){
+      let [name, st=''] = q.split(',').map(x=>x.trim());
+      for(const c of CTY){
+        if(c.k.startsWith(name) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.name, sub:c.st, value:`${c.name}, ${c.st}`});
+        if(sugItems.length>=25) break;
+      }
     } else {
       let [name, st=''] = q.split(',').map(x=>x.trim());
       name=name.replace(/\./g,''); const alt=norm(name);
