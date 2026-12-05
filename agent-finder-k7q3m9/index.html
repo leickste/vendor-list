@@ -207,6 +207,8 @@ const placesReady=fetch('places.txt?v=2').then(r=>r.text()).then(t=>{
 }).catch(()=>{});
 let SUG=[], CTY=[];
 const CTYWORD=/\b(county|parish|borough)\b/i;
+// Suggest counties once a later word starts spelling county/parish/borough ("douglas c").
+const CTYSTART=/\S\s+(c(o(u(n(ty?)?)?)?)?|p(a(r(i(sh?)?)?)?)?|b(o(r(o(u(gh?)?)?)?)?)?)\s*(,.*)?$/i;
 const countiesReady=fetch('counties.txt?v=1').then(r=>r.text()).then(t=>{
   CTY=t.split('\n').filter(Boolean).map(l=>{ const [name,st,la,lo]=l.split('|'); return {name,st,lat:+la,lng:+lo,k:name.toLowerCase()}; });
 }).catch(()=>{});
@@ -260,11 +262,17 @@ function suggest(){
   if(q.length>=2 && ZIP){
     if(/^\d+$/.test(q)){
       for(const [zip,z] of ZIP){ if(zip.startsWith(q)) sugItems.push({label:zip, sub:`${z.city}, ${z.st}`, value:zip}); if(sugItems.length>=25) break; }
-    } else if(CTYWORD.test(q)){
+    } else if(CTYSTART.test(q) || CTYWORD.test(q)){
       let [name, st=''] = q.split(',').map(x=>x.trim());
       for(const c of CTY){
         if(c.k.startsWith(name) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.name, sub:c.st, value:`${c.name}, ${c.st}`});
         if(sugItems.length>=25) break;
+      }
+      // then any towns that also match (e.g. "san c" -> San Clemente)
+      const alt=norm(name.replace(/\./g,''));
+      for(const {c,k} of SUG){
+        if(sugItems.length>=25) break;
+        if((k.startsWith(name)||k.startsWith(alt)) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
       }
     } else {
       let [name, st=''] = q.split(',').map(x=>x.trim());
