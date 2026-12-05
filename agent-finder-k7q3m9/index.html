@@ -302,7 +302,17 @@ fetch('agents.json?v=2').then(r => r.json()).then(d => {
   const n = new Set(shapes.map(s => s.name)).size;
   $('foot').textContent = `${n} agents · ${shapes.length} coverage areas`;
   if (window.L){
-    map = L.map('map', {scrollWheelZoom:true}).setView([39.5, -97], 3);
+    map = L.map('map', {scrollWheelZoom:true, doubleClickZoom:false}).setView([39.5, -97], 3);
+    // Double-click (mouse) or double-tap (phone) zooms in one level where you tapped.
+    let lastZoomAt=0, lastTap={t:0,x:0,y:0};
+    const zoomAt=pt=>{ const now=Date.now(); if(now-lastZoomAt<500) return; lastZoomAt=now; map.setZoomAround(pt, map.getZoom()+1); };
+    map.on('dblclick', e=>zoomAt(e.containerPoint));
+    map.getContainer().addEventListener('pointerup', e=>{
+      if(e.pointerType==='mouse') return;
+      const r=map.getContainer().getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, now=Date.now();
+      if(now-lastTap.t<350 && Math.hypot(x-lastTap.x,y-lastTap.y)<30){ zoomAt(L.point(x,y)); lastTap={t:0,x:0,y:0}; }
+      else lastTap={t:now,x,y};
+    });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
     layer = L.featureGroup().addTo(map);
     shapes.forEach(s => {
