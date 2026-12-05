@@ -63,7 +63,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:16px}
 </header>
 <main>
   <div class="sbox"><form id="f" autocomplete="off">
-    <span class="qw"><input id="q" type="search" placeholder="City, State or ZIP" enterkeyhint="search" aria-label="City or ZIP"><button type="button" id="clr" class="hide" aria-label="Clear search">×</button></span>
+    <span class="qw"><input id="q" name="agent-lookup" type="search" placeholder="Try Boise, Douglas County or 83646" enterkeyhint="search" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true"><button type="button" id="clr" class="hide" aria-label="Clear search">×</button></span>
     <button id="go" type="submit">Search</button>
   </form><ul id="sug" class="hide" role="listbox"></ul></div>
   <!-- PHONE FEATURES: the name box and the Text / Intro / Share buttons only appear once at least one agent has a phone number in Scribble. -->
@@ -256,6 +256,15 @@ async function geocode(q){
 
 // ---------- suggestions while typing ----------
 let sugItems=[], sugOn=-1;
+// "wichita kansas", "wichita ks", "wichita, ks" -> [name, stateAbbrPrefix]
+function splitQ(q){
+  if(q.includes(',')){ const [n,st='']=q.split(',').map(x=>x.trim()); return [[n, STATES[st]?STATES[st].toLowerCase():st]]; }
+  const out=[];
+  for(const [name,ab] of Object.entries(STATES)) if(q.endsWith(' '+name)){ out.push([q.slice(0,-name.length-1).trim(), ab.toLowerCase()]); break; }
+  const m=q.match(/^(.+)\s([a-z]{2})$/); if(m&&ABBR.has(m[2].toUpperCase())) out.push([m[1].trim(), m[2]]);
+  out.push([q,'']);
+  return out;
+}
 function suggest(){
   const raw=$('q').value, q=raw.toLowerCase().trim();
   sugItems=[]; sugOn=-1;
@@ -263,7 +272,7 @@ function suggest(){
     if(/^\d+$/.test(q)){
       for(const [zip,z] of ZIP){ if(zip.startsWith(q)) sugItems.push({label:zip, sub:`${z.city}, ${z.st}`, value:zip}); if(sugItems.length>=25) break; }
     } else if(CTYSTART.test(q) || CTYWORD.test(q)){
-      let [name, st=''] = q.split(',').map(x=>x.trim());
+      for(const [name,st] of splitQ(q)){ if(sugItems.length) break;
       for(const c of CTY){
         if(c.k.startsWith(name) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.name, sub:c.st, value:`${c.name}, ${c.st}`});
         if(sugItems.length>=25) break;
@@ -274,12 +283,14 @@ function suggest(){
         if(sugItems.length>=25) break;
         if((k.startsWith(name)||k.startsWith(alt)) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
       }
+      }
     } else {
-      let [name, st=''] = q.split(',').map(x=>x.trim());
+      for(let [name,st] of splitQ(q)){ if(sugItems.length) break;
       name=name.replace(/\./g,''); const alt=norm(name);
       for(const {c,k} of SUG){
         if((k.startsWith(name)||k.startsWith(alt)) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
         if(sugItems.length>=25) break;
+      }
       }
     }
   }
