@@ -294,6 +294,16 @@ function suggest(){
       }
     }
   }
+  // agent names on top, only when the typing clearly looks like one of their names
+  if(q.length>=3 && !/^\d/.test(q)){
+    const am=agentMatches(q);
+    if(am.length){
+      const places=sugItems;
+      const two=/\s/.test(q);
+      // single word: only show agents when no town/county starts the same way
+      if(two || !places.length) sugItems=am.map(n=>({label:n, sub:'Agent · '+(shapes.find(s=>s.name===n).area.split(',')[0]), value:n})).concat(places).slice(0,25);
+    }
+  }
   const ul=$('sug');
   ul.innerHTML=sugItems.map((it,i)=>`<li role="option" data-i="${i}">${esc(it.label)}<small>${esc(it.sub)}</small></li>`).join('');
   ul.classList.toggle('hide', !sugItems.length);
@@ -315,6 +325,36 @@ $('sug').addEventListener('pointerdown', e=>{ inSug=true; if(e.pointerType==='mo
 $('sug').addEventListener('click', e=>{ const li=e.target.closest('li'); if(li) pick(+li.dataset.i); inSug=false; });
 $('q').addEventListener('blur', ()=>setTimeout(()=>{ if(!inSug) hideSug(); inSug=false; },250));
 
+// ---------- agent-name search ----------
+// Keys per agent: full name, plus "first last" for each person in "A + B Last" / "A or B" names.
+function agentKeys(n){
+  const low=n.toLowerCase(), keys=new Set([low]);
+  for(const part of low.split(/\s+(?:\+|or|&)\s+/)){ keys.add(part.trim()); }
+  const words=low.split(/\s+/), last=words[words.length-1];
+  for(const part of low.split(/\s+(?:\+|or|&)\s+/)){ const w=part.trim().split(/\s+/); if(w.length===1) keys.add(w[0]+' '+last); }
+  return [...keys];
+}
+const agentNames=()=>[...new Set(shapes.map(s=>s.name))];
+// "Clearly a name": two words matching first name + start of last name, or 4+ letters that match
+// the start of an agent's first name while matching no town or county.
+function agentMatches(q){
+  q=q.toLowerCase().trim();
+  if(q.length<3 || /\d|,/.test(q)) return [];
+  const two=/\s/.test(q);
+  return agentNames().filter(n=>agentKeys(n).some(k=> two ? k.startsWith(q) : (q.length>=4 && k.startsWith(q)))).slice(0,6);
+}
+function showAgent(name){
+  const mine=shapes.filter(s=>s.name===name);
+  if(!mine.length) return false;
+  lastPlace=mine[0].area.split(/,| \+ /)[0].trim();
+  $('status').innerHTML=`<b>${esc(name)}</b>: ${mine.length===1?'1 coverage area':mine.length+' coverage areas'}`;
+  $('results').innerHTML=mine.map(a=>card(a, a.area.split(/,| \+ /)[0].trim())).join('');
+  const c=mine[0].ring.reduce((a,p)=>[a[0]+p[1]/mine[0].ring.length,a[1]+p[0]/mine[0].ring.length],[0,0]);
+  drawMap(c[0], c[1], mine);
+  if(pin) pin.remove();
+  return true;
+}
+
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const q = $('q').value.trim();
@@ -323,6 +363,8 @@ $('f').addEventListener('submit', async e => {
   $('q').blur();
   $('status').textContent = 'Searching…';
   $('results').innerHTML = '';
+  const exact = agentNames().find(n=>n.toLowerCase()===q.toLowerCase() || agentKeys(n).includes(q.toLowerCase()));
+  if (exact && showAgent(exact)) return;
   try {
     const g = await geocode(q);
     if (!g) { $('status').textContent = `Couldn't find "${q}". Try "City, ST" or a ZIP.`; return; }
