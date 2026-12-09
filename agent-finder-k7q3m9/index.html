@@ -208,6 +208,7 @@ const placesReady=fetch('places.txt?v=2').then(r=>r.text()).then(t=>{
 let SUG=[], CTY=[];
 // ---------- military bases ----------
 const MILWORD=/\b(afb|air force|air base|fort|ft|camp|nas|naval|navy|base|jb|jbsa|joint base|mcas|mcb|marine|marines|army|arsenal|depot|navsta|station|ang|reserve)\b/i;
+const MILSTRONG=/\b(afb|air force|air base|nas|naval|navy|jb|jbsa|joint base|mcas|mcb|marine|marines|navsta|arsenal)\b/i;
 const EXPAND=[[/\bafb\b/g,'air force base'],[/\bnas\b/g,'naval air station'],[/\bmcb\b/g,'marine corps base'],[/\bmcas\b/g,'marine corps air station'],[/\bjbsa\b/g,'joint base san antonio'],[/\bjb\b/g,'joint base'],[/\bnavsta\b/g,'naval station']];
 const baseNorm=t=>t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\bft\b/g,'fort').replace(/\s+/g,' ').trim();
 let BASES=[];
@@ -318,7 +319,10 @@ function suggest(){
     const parts=q.split(','), st=(parts[1]||'').trim();
     if(MILWORD.test(q) || (!sugItems.length && q.length>=4)){
       const bm=baseMatches(parts[0], st).sort((a,b)=>b.area-a.area).slice(0,12).map(b=>({label:b.name, sub:'Base · '+b.st, value:`${b.name}, ${b.st}`}));
-      if(bm.length) sugItems=bm.concat(sugItems).slice(0,25);
+      // Clearly-military words (AFB, NAS, JB...) put bases first. Words towns share too (Fort, Camp,
+      // Station...) keep towns first, then bases, so Fort Collins and Fort Worth stay on top.
+      if(bm.length) sugItems = MILSTRONG.test(q) ? bm.concat(sugItems).slice(0,25)
+                                                 : sugItems.slice(0,8).concat(bm, sugItems.slice(8)).slice(0,25);
     }
   }
   // agent names on top, only when the typing clearly looks like one of their names
