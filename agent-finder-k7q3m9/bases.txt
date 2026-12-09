@@ -1,0 +1,720 @@
+Nellis Air Force Range|NV|37.306|-116.199|4513.48|
+White Sands Missile Range|NM|33.159|-106.426|3548.57|
+Fort Bliss|NM|32.262|-106.075|1742.55|
+The Barry M Goldwater Air Force Range|AZ|32.641|-113.056|1640.94|
+Yuma Proving Ground|AZ|33.105|-114.214|1307.99|
+Dugway Proving Ground|UT|40.155|-113.284|1250.77|
+Twentynine Palms|CA|34.462|-116.211|1190.22|
+NTC and Fort Irwin|CA|35.374|-116.633|1180.20|
+Barry Goldwater Range|AZ|32.498|-114.083|1082.62|
+Fort Wainwright|AK|64.545|-147.708|1034.02|
+NAWS China Lake|CA|35.934|-117.644|957.47|
+Utah Test and Training Range South|UT|40.497|-113.563|900.77|
+Randsburg Wash Area|CA|35.515|-117.141|826.15|
+Choc Mt Air Gnry Rng|CA|33.312|-115.309|716.16|
+Eglin AFB (Eglin Main and Reservation)|FL|30.576|-86.528|703.12|
+UTTR - North|UT|41.024|-113.217|575.81|
+Camp Frank D Merrill|GA|34.710|-84.166|538.79|
+Yakima Training Center|WA|46.745|-120.166|511.12|
+Edwards AFB|CA|34.890|-117.849|481.54|
+Fort Stewart|GA|31.994|-81.617|436.72|
+Fort Polk|LA|31.158|-93.121|375.46|Fort Johnson
+Pinon Canyon|CO|37.498|-103.918|367.98|
+Fort Hood|TX|31.216|-97.737|342.70|Fort Cavazos
+Fort Benning|GA|32.400|-84.801|264.41|Fort Moore
+Fort Hunter Liggett|CA|35.955|-121.254|252.81|
+Fort Bragg|NC|35.136|-79.144|242.02|Fort Liberty
+NG MTC-H Camp Grayling|MI|44.687|-84.730|228.79|
+Hawthorne Army Depot|NV|38.541|-118.655|228.24|
+NG Orchard Combat Training Center|ID|43.227|-116.139|224.04|
+NG MTA Camp Shelby|MS|31.090|-89.007|216.30|
+Fort Carson|CO|38.559|-104.827|215.53|
+Creech AFB|NV|36.651|-115.640|211.77|
+Pohakuloa Training Area|HI|19.714|-155.627|205.67|
+MCB Camp Pendleton|CA|33.362|-117.424|196.77|Camp Pendleton
+Saylor Creek Air Force Range|ID|42.740|-115.563|171.10|
+Fort Drum|NY|44.125|-75.592|170.14|
+Fort Knox|KY|37.907|-85.883|170.01|
+Avon Park AF Range|FL|27.647|-81.277|166.28|
+Fort Riley|KS|39.187|-96.821|158.95|
+Vandenberg Main Base|CA|34.714|-120.558|154.77|
+Fort Sill|OK|34.682|-98.483|146.45|
+TBR Main|GA|31.548|-81.620|128.67|
+Fort Huachuca|AZ|31.567|-110.330|126.24|
+NG MTCH Camp Guernsey|WY|42.338|-104.809|123.23|
+Fort A.P. Hill|VA|38.118|-77.276|116.58|Fort Walker;AP Hill
+Aberdeen Proving Ground|MD|39.390|-76.218|112.76|
+Fort Lewis|WA|47.054|-122.553|108.73|
+MCB Camp Lejeune (West Site)|NC|34.622|-77.499|106.62|Camp Lejeune
+Fort Campbell|TN|36.596|-87.599|105.59|
+NG Fort Chaffee MTC|AR|35.257|-94.163|101.75|
+Naval Support Activity Crane|IN|38.841|-86.812|96.85|
+Bridgeport|CA|38.374|-119.542|96.71|
+Fort Leonard Wood|MO|37.705|-92.157|96.42|
+Fort Richardson|AK|61.266|-149.641|93.34|
+Fort McCoy|WI|44.034|-90.677|93.27|
+MCB Quantico|VA|38.552|-77.457|92.08|
+Melrose Air Force Range|NM|34.286|-103.779|91.70|
+Fort Rucker|AL|31.404|-85.747|90.89|Fort Novosel
+MCB Camp Lejeune (East Site)|NC|34.643|-77.305|88.05|Camp Lejeune
+Fort Gordon|GA|33.357|-82.237|86.73|Fort Eisenhower
+Target B-17|NV|39.206|-118.232|85.34|
+NG Camp Ripley|MN|46.211|-94.425|82.43|
+Fort Jackson|SC|34.040|-80.828|82.36|
+Holloman AFB|NM|32.918|-106.134|79.57|
+Kirtland|NM|34.998|-106.482|78.49|
+NAVWPNSYSTRAFAC Boardman|OR|45.721|-119.687|73.91|
+Dare County Range|NC|35.714|-75.879|72.85|
+NG MTC-H Camp Roberts|CA|35.782|-120.780|66.58|
+Fort Pickett|VA|37.037|-77.909|64.31|Fort Barfoot
+Target B-20|NV|39.884|-118.363|64.26|
+Arnold|TN|35.365|-86.080|60.77|
+Redstone Arsenal|AL|34.633|-86.657|59.66|
+Fort Campbell|KY|36.670|-87.672|57.97|
+San Clemente IS NALF|CA|32.900|-118.485|56.38|
+NG Camp Atterbury|IN|39.298|-86.046|54.70|
+Smoky Hill ANG Range|KS|38.699|-97.832|53.03|
+NG Camp Gruber|OK|35.698|-95.167|52.32|
+NG Camp Joseph T Robinson|AR|34.900|-92.307|51.76|
+NG Camp Dodge Johnston TS|IA|41.810|-93.781|51.66|
+Dix|NJ|40.004|-74.524|48.42|
+Sierra Army Depot|CA|40.209|-120.129|46.73|
+Target B-19|NV|39.171|-118.636|45.43|
+Tyndall AFB|FL|30.045|-85.551|45.24|
+NG Biak Training Center COUTES|OR|44.200|-121.117|44.70|
+NG Camp Navajo|AZ|35.195|-111.851|44.23|
+Camp Bullis Training Annex|TX|29.691|-98.562|43.73|
+Target B-16|NV|39.339|-118.881|43.30|
+Tooele Army Depot|UT|40.527|-112.411|39.69|
+NG MTA-L Camp Williams|UT|40.427|-112.018|37.69|
+Beale AFB|CA|39.121|-121.395|36.19|
+Pueblo Chemical Depot|CO|38.317|-104.332|35.66|
+MCAS Miramar|CA|32.877|-117.086|35.28|
+Milan AAP|TN|35.874|-88.706|34.89|
+Yukon Weapons Range|AK|64.768|-146.889|34.79|
+NG Pelham Range Training Site - Fort McClellan|AL|33.718|-85.950|34.73|
+Barksdale AFB|LA|32.500|-93.600|34.29|
+NG Camp Ravenna Joint Military Training Center|OH|41.197|-81.085|33.88|
+Iowa AAP|IA|40.792|-91.246|33.62|
+NG MTA Limestone Hills|MT|46.274|-111.580|33.31|
+NG MTA Camp Edwards|MA|41.700|-70.545|32.12|
+Eielson AFB|AK|64.674|-147.060|31.00|
+Umatilla Chemical Depot|OR|45.843|-119.438|31.00|
+Tooele Army Depot South|UT|40.297|-112.343|30.57|
+Target 101 Shade Tree|CA|32.949|-115.751|30.05|
+Nellis AFB|NV|36.269|-114.985|29.84|
+USAF Academy|CO|38.995|-104.857|28.81|
+NAS Lemoore|CA|36.319|-119.934|28.68|
+Letterkenny Army Depot|PA|40.020|-77.702|28.02|
+San Nicolas Island|CA|33.248|-119.506|27.22|
+NG Fort Indiantown Gap|PA|40.436|-76.630|26.99|
+Joint Base Charleston Naval Weapons Station|SC|32.963|-79.964|26.43|
+Cape Canaveral Air Force Station|FL|28.479|-80.571|25.59|
+West Point Military Reservation|NY|41.361|-74.025|24.78|
+Anniston Army Depot|AL|33.653|-85.969|24.34|
+Schofield Barracks Military Reservation|HI|21.496|-158.053|23.45|
+NG Camp Minden Training Site|LA|32.559|-93.394|23.44|
+Red River Army Depot|TX|33.434|-94.356|23.31|
+Blue Grass Army Depot|KY|37.699|-84.217|22.78|
+Subase Kings Bay|GA|30.793|-81.533|22.12|
+Pupukea Paalaa Uka Mil Road|HI|19.969|-155.720|20.71|
+NG CTA Camp Mccain|MS|33.711|-89.686|20.27|
+Pine Bluff Arsenal|AR|34.326|-92.087|20.20|
+NG Beauregard Training Range|LA|31.439|-92.296|19.71|
+Poinsett Range|SC|33.796|-80.482|19.57|
+Redington Township|ME|44.989|-70.451|19.49|
+Fort Benning|AL|32.284|-84.955|19.31|Fort Moore
+Point of Marsh Target|NC|35.011|-76.458|18.62|
+NG Camp Swift|TX|30.262|-97.295|18.32|
+NG Camp Grafton|ND|47.771|-98.716|18.12|
+Military Ocean Tml Sunny Point|NC|34.018|-77.973|18.03|
+Clear Air Force Station|AK|64.288|-149.191|17.94|
+MCAS Cherry Point|NC|34.912|-76.885|17.75|
+NG WH Ford Regional Tng Ctr|KY|37.278|-87.201|17.57|
+NG TS Ethan Allen Range|VT|44.472|-72.897|17.31|
+Elmendorf AFB|AK|61.270|-149.811|17.07|
+Moody AFB|GA|30.973|-83.165|16.83|
+Davis-Monthan AFB|AZ|32.161|-110.849|16.50|Davis Monthan
+Naval Weapons Station Yorktown|VA|37.245|-76.586|16.23|
+Kahuku Tng Area|HI|21.655|-157.992|14.22|
+Fallbrook California|CA|33.359|-117.283|13.90|
+CNIC PMRF Barking Sands|HI|22.063|-159.794|13.83|
+Naval Weapons Station Earle|NJ|40.254|-74.161|13.37|
+NAS Fallon|NV|39.422|-118.705|13.30|
+Fort Belvoir|VA|38.708|-77.157|13.00|
+MCRD Beaufort|SC|32.338|-80.696|12.92|
+NAS Meridian|MS|32.553|-88.570|12.64|
+NG CTC Camp Dawson-Kingwood|WV|39.405|-79.665|12.51|
+Camp Mackall|NC|35.030|-79.482|12.46|
+Fort Eustis|VA|37.132|-76.589|12.28|
+Dixie Target Range|TX|28.097|-98.728|12.22|
+MCAS Beaufort|SC|32.485|-80.707|11.90|
+NG CTC Fort Custer Trng Center|MI|42.299|-85.318|11.72|
+Lakehurst|NJ|40.027|-74.375|11.63|
+Bangor|WA|47.723|-122.715|11.40|
+Fort Greely|AK|63.967|-145.715|10.67|
+Robins AFB|GA|32.618|-83.582|10.47|
+Hill AFB|UT|41.128|-111.991|10.34|
+NG Camp Maxey|TX|33.799|-95.560|10.32|
+Picatinny Arsenal|NJ|40.954|-74.545|10.27|
+NG MTA Ft Wm Henry Harrison|MT|46.626|-112.146|10.25|
+JEBLCFS Wallops Island|VA|37.886|-75.469|10.11|
+Hurlburt Field|FL|30.429|-86.699|9.98|
+NG Florence Military Reservation|AZ|33.099|-111.357|9.83|
+Little Rock AFB|AR|34.904|-92.138|9.71|
+Naval Air Station Patuxent River|MD|38.281|-76.421|9.70|
+F E Warren AFB|WY|41.171|-104.860|9.65|
+Holston AAP|TN|36.526|-82.644|9.60|
+Warner Springs Rts|CA|33.340|-116.681|9.52|
+Mountain Home AFB|ID|43.049|-115.866|9.42|
+Military Ocean Terminal Concord|CA|38.051|-122.019|9.31|
+Fort Leavenworth|KS|39.364|-94.918|8.91|
+MacDill AFB|FL|27.844|-82.501|8.90|
+Fort Lee|VA|37.249|-77.335|8.85|Fort Gregg-Adams
+NG ITC Camp San Luis Obisbo|CA|35.339|-120.703|8.84|
+NAS Pensacola|FL|30.353|-87.306|8.51|
+Haarp Research Station|AK|62.408|-145.155|8.47|
+Schriever AFB|CO|38.806|-104.520|8.47|
+Hunter Army Airfield|GA|32.010|-81.154|8.47|
+Dyess AFB|TX|32.423|-99.839|8.39|
+NAS Oceana|VA|36.814|-76.031|8.29|
+Grand Forks AFB|ND|47.955|-97.392|8.26|
+Whiteman AFB|MO|38.730|-93.555|8.21|
+Wright-Patterson AFB|OH|39.817|-84.051|8.16|WPAFB;Wright Patterson
+Devens Reserve Forces Tng Area|MA|42.498|-71.656|7.95|
+NG Camp Bowie (State)|TX|31.640|-98.935|7.95|
+Travis AFB|CA|38.265|-121.943|7.83|
+Minot AFB|ND|48.421|-101.338|7.76|
+OLF Whitehouse|FL|30.356|-81.871|7.76|
+NG MTA Camp Butner|NC|36.202|-78.801|7.68|
+Jim Creek|WA|48.200|-121.926|7.53|
+NAVWPNSTA Seal Beach|CA|33.750|-118.064|7.49|
+MCAS Yuma|AZ|32.645|-114.602|7.43|
+Fort George G. Meade|MD|39.105|-76.745|7.30|Fort Meade
+NAS Whiting Field Milton|FL|30.714|-87.020|7.14|
+Sheppard AFB|TX|33.985|-98.500|7.00|
+NAVBASE Ventura Cty Point Mugu|CA|34.112|-119.110|6.99|
+Tinker AFB|OK|35.419|-97.393|6.94|
+JB Andrews|MD|38.805|-76.874|6.88|
+Columbus AFB|MS|33.641|-88.451|6.86|
+Lake City AAP|MO|39.097|-94.250|6.76|
+NG MTA Camp Crowder Neosho|MO|36.794|-94.364|6.71|
+Makua Mil Reserve|HI|21.530|-158.206|6.66|
+Fairchild AFB|WA|47.619|-117.648|6.61|
+NAS Whidbey Island|WA|48.339|-122.662|6.51|
+Laughlin AFB|TX|29.357|-100.783|6.40|
+Altus AFB|OK|34.664|-99.275|6.39|
+NG Fort Wolters|TX|32.865|-98.030|6.39|
+NAVSTA Norfolk|VA|36.943|-76.302|6.34|
+Cannon AFB|NM|34.384|-103.321|6.34|
+Radford AAP|VA|37.187|-80.542|6.29|
+NAS Kingsville|TX|27.499|-97.813|6.22|
+Lackland Training Annex|TX|29.369|-98.665|6.21|
+Ellsworth AFB|SD|44.158|-103.094|6.19|
+NAS Key West|FL|24.575|-81.690|6.12|
+NG Camp Bowie - Musgrave (Fed)|TX|31.613|-98.908|6.03|
+MCLB Barstow|CA|34.860|-116.945|5.92|
+Northwest Chesapeake|VA|36.559|-76.267|5.73|
+Joliet USARC/JTA|IL|41.424|-88.143|5.58|
+JB Pearl Harbor-Hickam|HI|21.337|-157.948|5.53|Hickam AFB;Pearl Harbor
+Eareckson|AS|52.721|174.107|5.46|
+NAVSTA Mayport|FL|30.382|-81.425|5.37|
+Vance AFB|OK|36.338|-97.915|5.33|
+Camp Michael Monsoor|CA|32.674|-116.444|5.30|
+ALF Orange|TX|27.897|-98.043|5.29|
+MCLB Albany|GA|31.551|-84.056|5.29|
+NAS JRB New Orleans|LA|29.831|-90.021|5.27|
+Shaw AFB|SC|33.975|-80.470|5.25|
+NAS Jacksonville|FL|30.219|-81.686|5.22|
+Buckley AFB|CO|39.707|-104.758|5.18|
+NG Greenlief TS/UTES 01|NE|40.546|-98.276|5.14|
+Malmstrom AFB|MT|47.506|-111.183|5.12|
+Seymour Johnson AFB|NC|35.348|-77.963|5.05|
+McGuire|NJ|40.026|-74.580|4.99|
+Eglin AFB Site 2 Santa Rosa Island|FL|30.394|-86.743|4.98|
+Sea Plane Base|WA|48.294|-122.601|4.92|
+Ewa|HI|21.339|-157.995|4.88|
+Langley AFB|VA|37.086|-76.364|4.86|
+Selfridge ANGB|MI|42.612|-82.832|4.84|
+NG Macon TS|MO|39.673|-92.502|4.81|
+MCB Hawaii (Kaneohe Bay)|HI|21.445|-157.752|4.76|
+Charleston AFB|SC|32.899|-80.050|4.73|
+CNI NAVMAG Indian Island|WA|48.053|-122.726|4.63|
+Homestead ARB|FL|25.494|-80.391|4.61|
+Yankee Target Range|TX|28.246|-98.724|4.60|
+Luke AFB|AZ|33.536|-112.374|4.54|
+Scott AFB|IL|38.541|-89.854|4.53|
+New Boston Air Station|NH|42.937|-71.641|4.51|
+Randolph AFB|TX|29.529|-98.278|4.50|
+NG Marseilles (MTA Tng Area)|IL|41.287|-88.680|4.46|
+NAS Corpus Christi|TX|27.692|-97.279|4.42|
+NAVBASE Coronado|CA|32.700|-117.207|4.34|
+Dover AFB|DE|39.127|-75.465|4.26|
+JBSA Fort Sam Houston|TX|29.460|-98.441|4.25|Fort Sam Houston
+NAF El Centro|CA|32.825|-115.668|4.19|
+NSA South Potomac|VA|38.340|-77.033|4.17|
+McConnell AFB|KS|37.625|-97.260|4.14|
+Lackland AFB|TX|29.387|-98.618|4.13|JBSA Lackland
+NG Sparta Armory|IL|38.160|-89.724|4.11|
+ALF Fentress Chesapke|VA|36.694|-76.133|4.05|
+NG VTS Milan|TN|35.886|-88.665|3.89|
+Woolmarket (De Soto)|MS|30.542|-88.972|3.86|
+Dobbins ARB|GA|33.917|-84.519|3.78|
+Parks Reserve Forces Tng Area|CA|37.730|-121.897|3.75|
+McEntire Joint National Guard Base|SC|33.923|-80.801|3.73|
+Westover ARB|MA|42.199|-72.536|3.73|
+NOTU Cape Canaveral|FL|28.428|-80.588|3.69|
+Maxwell AFB|AL|32.383|-86.356|3.64|
+Cheatham Annex|VA|37.285|-76.619|3.59|
+North Air Force Auxiliary Field|SC|33.603|-81.079|3.51|
+Volk ANGB|WI|43.936|-90.254|3.46|
+March ARB|CA|33.889|-117.258|3.38|
+Kelly Field Annex|TX|29.380|-98.586|3.34|
+NG Esler Field|LA|31.398|-92.297|3.34|
+JNTEXPBASE Little Creek FS|VA|36.917|-76.162|3.29|
+Offutt AFB|NE|41.118|-95.906|3.28|
+NG TS Clark Natl Forest Wapp|MO|36.892|-90.280|3.20|
+NSF Indian Head|MD|38.584|-77.183|3.18|
+Gila Bend Air Force Auxiliary Field|AZ|32.890|-112.728|3.14|
+Eglin Air Force Auxiliary Field 3 Duke Fld|FL|30.649|-86.528|3.04|
+Patrick AFB|FL|28.234|-80.608|3.02|
+Dam Neck|VA|36.789|-75.965|2.97|
+Kelly AFB|TX|29.382|-98.565|2.93|
+NG Stones Ranch Military Res|CT|41.365|-72.272|2.91|
+NG MTA Camp Rilea|OR|46.129|-123.944|2.82|
+Arbuckle Airfield|FL|27.652|-81.348|2.75|
+NAS Fort Worth JRB|TX|32.769|-97.434|2.68|
+Yermo Area|CA|34.891|-116.870|2.64|
+NG Floyd Edsall Training Center|NV|36.291|-115.041|2.62|
+Pumpkin Neck|VA|38.302|-77.042|2.55|
+NG VTS Catoosa|GA|34.931|-85.059|2.55|
+Port Hueneme|CA|34.163|-119.208|2.52|
+NG Camp Smith Tng Site|NY|41.312|-73.951|2.48|
+Blossom Point Research Facility|MD|38.422|-77.092|2.47|
+JEBLCFS East|VA|36.923|-76.017|2.44|
+Waipahu|HI|21.362|-157.988|2.39|
+Allegany Ballistics Lab|WV|39.549|-78.846|2.37|
+NG Buckeye TS|AZ|33.465|-112.602|2.34|
+NG Arden Hills Army Training Site|MN|45.095|-93.161|2.34|
+NG Camp Villere|LA|30.323|-89.809|2.31|
+OLF Atlantic|NC|34.895|-76.349|2.30|
+Tobyhanna Army Depot|PA|41.198|-75.429|2.28|
+NOLF Choctaw|FL|30.506|-86.957|2.26|
+OLF Bravo|MS|32.796|-88.832|2.23|
+Keesler AFB|MS|30.408|-88.922|2.22|
+Grissom ARB|IN|40.654|-86.152|2.17|
+Peterson AFB|CO|38.823|-104.696|2.16|
+Wheeler Army Airfield|HI|21.475|-158.036|2.15|
+NG TS AFRC Los Alamitos|CA|33.791|-118.052|2.06|
+Brooks AFB|TX|29.343|-98.440|2.04|
+Cairns Basefield|AL|31.279|-85.715|2.02|
+Ellsworth AFB Site 2|SD|44.133|-103.091|2.00|
+NG MTA Camp Clark Nevada|MO|37.820|-94.291|1.97|
+Kegelman Air Force Auxiliary Field|OK|36.737|-98.121|1.92|
+Fort Detrick|MD|39.439|-77.433|1.91|
+Holtville Carrier LS|CA|32.839|-115.258|1.90|
+Imperial Beach NOLF|CA|32.562|-117.112|1.88|
+NG Mead TS/FMS 06/Utes 02|NE|41.194|-96.438|1.86|
+NAVBASE Point Loma|CA|32.696|-117.246|1.79|
+NALF Goliad|TX|28.611|-97.612|1.78|
+CBC Gulfport|MS|30.378|-89.126|1.75|
+Stump Neck Area|MD|38.549|-77.213|1.74|
+Goodfellow AFB|TX|31.432|-100.404|1.69|
+NG Camp Ashland|NE|41.080|-96.336|1.63|
+NAVSUPPACT Midsouth Memphis|TN|35.331|-89.871|1.62|
+MC Trng Area Bellows|HI|21.362|-157.718|1.61|
+OLF Bronson|FL|30.384|-87.414|1.57|
+Honolulu|HI|21.346|-157.922|1.52|
+Webster Field|MD|38.146|-76.428|1.51|
+NG Muscatatuck Urban Training Center|IN|39.051|-85.525|1.50|
+Seguin Auxiliary Field|TX|29.565|-97.906|1.50|
+Oak Grove|NC|35.023|-77.259|1.48|
+ALF Cabaniss|TX|27.701|-97.436|1.48|
+JB Anacostia-Bolling|DC|38.845|-77.015|1.47|
+NG Grayling Airfield|MI|44.682|-84.728|1.44|
+Naval Station Newport|RI|41.535|-71.310|1.44|
+MCSF Blount Island (FL)|FL|30.401|-81.525|1.42|
+ALF Bogue|NC|34.693|-77.029|1.41|
+Columbus Auxiliary Airfield|MS|32.940|-88.579|1.41|
+Rock Island Arsenal|IL|41.517|-90.541|1.40|
+Kalaeloa|HI|21.321|-158.057|1.37|
+NG MTA Clarks Hill Reservation|SC|33.794|-82.278|1.35|
+NG Youngstown Tng Site|NY|43.237|-78.973|1.34|
+Eglin Air Force Auxiliary Field 6|FL|30.632|-86.741|1.34|
+NG VTS Smyrna|TN|36.018|-86.504|1.33|
+Saufley Field|FL|30.470|-87.341|1.33|
+ALF Waldron|TX|27.634|-97.314|1.33|
+Barin Field|AL|30.391|-87.631|1.32|
+Defense Distrib Depot Susq|PA|40.208|-76.839|1.31|
+Gambrills|MD|39.057|-76.676|1.31|
+NAVACAD North Severn|MD|38.990|-76.462|1.28|
+NAVSUPPACT Mechanicsburg|PA|40.227|-76.986|1.23|
+NAVSUPPACT Hampton Roads|VA|36.925|-76.300|1.22|
+Hanscom AFB|MA|42.458|-71.277|1.21|
+NG West Camp|SD|44.073|-103.307|1.19|
+Air Force Plant 6|GA|33.922|-84.527|1.18|
+Luke Air Force Auxiliary Field No 1|AZ|33.716|-112.528|1.18|
+NOLF Santa Rosa|FL|30.609|-86.939|1.16|
+Craney Island|VA|36.889|-76.361|1.15|
+NG Camp Beauregard|LA|31.378|-92.387|1.12|
+NAVBASE San Diego|CA|32.676|-117.123|1.11|
+NG MTA Camp Curtis Guil|MA|42.545|-71.073|1.10|
+NOLF Holley|FL|30.425|-86.893|1.08|
+Otis ANG Base|MA|41.646|-70.534|1.08|
+Wahiawa|HI|21.520|-158.006|1.07|
+The Farish Memorial Recreational Annex|CO|38.999|-105.000|1.05|
+OLF Coupeville|WA|48.190|-122.632|1.05|
+NG Ethan Allen AFB MTA|VT|44.510|-73.164|1.03|
+NOLF Brewton|AL|31.049|-87.065|1.03|
+Naval Support Activity Panama City|FL|30.173|-85.752|1.02|
+NOLF Spencer|FL|30.625|-87.140|0.99|
+Niagara Falls|NY|43.113|-78.950|0.99|
+NARL Barrow Camp Tr1|AK|71.322|-156.648|0.99|
+Arlington National Cemetery|VA|38.878|-77.069|0.97|
+Dillingham Mil Res|HI|21.576|-158.199|0.97|
+NAVSUBASE New London|CT|41.400|-72.086|0.96|
+Aliamanu Military Reservation|HI|21.362|-157.911|0.92|
+Fort Shafter|HI|21.346|-157.883|0.92|
+Corry Station|FL|30.403|-87.290|0.92|
+Boise Air Terminal|ID|43.557|-116.222|0.92|
+NG MTA Camp Fretterd|MD|39.498|-76.846|0.92|
+Us Army Joint Sys Mfg CtrLima|OH|40.700|-84.133|0.91|
+Defense Supply Center Columbus|OH|39.980|-82.899|0.90|
+Pearl City|HI|21.381|-157.974|0.90|
+Def Gen Supply Center|VA|37.419|-77.448|0.89|
+NOLF Summerdale|AL|30.508|-87.647|0.87|
+Silver Strand South|CA|32.597|-117.128|0.86|
+Alpena County Regional Airport|MI|45.084|-83.570|0.86|
+NAVPMOSSP Magna Utah|UT|40.678|-112.073|0.83|
+NG Thunderbird Youth Academy|OK|36.296|-95.292|0.83|
+Naval Station Great Lakes|IL|42.313|-87.838|0.83|
+NG Camp Adair Corvallis|OR|44.714|-123.271|0.82|
+NG Camp Perry Joint Training Center|OH|41.543|-83.022|0.80|
+NG Fort McClellan ARNG Tng Center|AL|33.733|-85.788|0.80|
+NG Volkstone|WV|39.455|-79.669|0.79|
+NG TS Keaukaha Mil Res|HI|19.707|-155.038|0.79|
+Amphib Base Coronado East|CA|32.668|-117.157|0.77|
+NG TS Ike Skelton Jefferson City|MO|38.552|-92.068|0.74|
+NAVSUPPACT Norfolk NSY|VA|36.816|-76.299|0.73|
+NG Camp Sherman Joint Training Center|OH|39.356|-82.951|0.71|
+NG McConnelsville Training Site|OH|39.661|-81.839|0.70|
+Mission Gorge Rec Area|CA|32.805|-117.094|0.70|
+Ford Island|HI|21.364|-157.960|0.70|
+NOLF Evergreen|AL|31.416|-87.044|0.69|
+Sewage Evaporation Pond|CA|36.244|-119.884|0.67|
+MCRD San Diego|CA|32.740|-117.198|0.67|
+NOLF Wolf|AL|30.345|-87.541|0.66|
+Carlisle Barracks|PA|40.207|-77.169|0.65|
+Northside Mid-South|TN|35.343|-89.860|0.65|
+NG Hollis Plains Training Site|ME|43.669|-70.664|0.64|
+Bellows|US|21.364|-157.710|0.64|
+Tinker Aerospace Complex|OK|35.394|-97.397|0.64|
+NOLF Silverhill|AL|30.562|-87.809|0.63|
+Naval Base Kitsap Bremerton|WA|47.556|-122.652|0.63|
+Laughlin AFB Aux 1|TX|29.118|-100.472|0.63|
+Presidio of Monterey|CA|36.603|-121.912|0.61|
+NG Papago Military Reservation|AZ|33.468|-111.962|0.61|
+NG Knightstown|IN|39.771|-85.517|0.61|
+Canyon Lake Recreation Annex|TX|29.885|-98.219|0.60|
+England Authority|LA|31.335|-92.540|0.60|
+Maxwell AFB Gunter Annex|AL|32.407|-86.246|0.59|
+NG Camp Fogarty Tng Site|RI|41.615|-71.499|0.59|
+NG Camp Mabry|TX|30.319|-97.762|0.58|
+King Salmon Airport|AK|58.691|-156.663|0.57|
+McGhee Tyson Airport|TN|35.811|-84.004|0.57|
+General Wayne A Downing Peoria IAP|IL|40.662|-89.705|0.57|
+NG Jackson County AFRC|WV|38.893|-81.830|0.56|
+Dredgers Key-Sigsbee|FL|24.579|-81.774|0.56|
+Tripler Army Medical Center|HI|21.362|-157.890|0.56|
+NG Frankfort Boone NG Center|KY|38.185|-84.909|0.56|
+NG Carville Gillis Long Center|LA|30.201|-91.129|0.56|
+Jacksonville IAP|FL|30.486|-81.705|0.53|
+San Pedro Fuel Depot|CA|33.773|-118.301|0.53|
+NG Santa Fe - Onate Complex TS|NM|35.570|-106.081|0.52|
+NG Picacho Aviation TS|AZ|32.663|-111.488|0.51|
+Dryside|CA|32.685|-117.119|0.51|
+Lake Of The Ozarks Recreation|MO|38.089|-92.605|0.50|
+NG Alcantra Armory Complex|AK|61.603|-149.375|0.50|
+NSY Portsmouth|ME|43.081|-70.733|0.50|
+NG Ft Ruger|HI|21.263|-157.805|0.50|
+Youngstown|OH|41.267|-80.679|0.50|
+NG HMO3 (Snake Creek TS)|FL|25.962|-80.305|0.50|
+Manchester|WA|47.566|-122.546|0.50|
+EWVRA Shepherd Field|WV|39.406|-77.985|0.49|
+NG Camp Pendleton SMR|VA|36.816|-75.979|0.48|
+Keyport NUWC|WA|47.697|-122.621|0.48|
+NG Lexington AASF No 1|OK|35.027|-97.231|0.47|
+St Juliens Creek East|VA|36.788|-76.310|0.47|
+Fleming Key Magazine|FL|24.579|-81.797|0.47|
+Atlantic City IAP|NJ|39.448|-74.581|0.46|
+Shipyard Puget Sound|WA|47.559|-122.635|0.46|
+Pittsburgh IAP (ANG)|PA|40.485|-80.213|0.45|
+NAVOBSSTA Flagstaff|AZ|35.188|-111.742|0.45|
+Helemano Military Reservation|HI|21.536|-158.019|0.44|
+Cannon AFB Site 2|NM|34.409|-103.328|0.44|
+Solomons Island|MD|38.336|-76.471|0.43|
+Bangor IAP|ME|44.818|-68.830|0.42|
+Hancock Field|NY|43.103|-76.103|0.42|
+Fort Myer|VA|38.879|-77.079|0.42|
+Cavalier Asn|ND|48.725|-97.903|0.42|
+Det Phil Pny Annex|PA|39.892|-75.179|0.41|
+Runkle Stagefield|AL|31.340|-86.092|0.41|
+Stewart IAP|NY|41.501|-74.084|0.41|
+Hector IAP|ND|46.914|-96.804|0.40|
+NG MTA Gunpowder Military Reservation|MD|39.432|-76.505|0.40|
+Burlington IAP|VT|44.474|-73.148|0.39|
+Shell Basefield|AL|31.363|-85.849|0.38|
+Norco|CA|33.924|-117.569|0.38|
+NAVSUPPACT Bethesda|MD|39.002|-77.090|0.38|
+NG Camp Murray|WA|47.117|-122.569|0.36|
+Minn-St Paul|MN|44.892|-93.207|0.36|
+Portland IAP ANG|OR|45.578|-122.596|0.35|
+Pentagon Building Site|VA|38.872|-77.055|0.34|
+NG Orchard Mates Boise|ID|43.297|-116.060|0.34|
+NAVSTA Everett|WA|47.988|-122.223|0.34|
+Pease ANGB|NH|43.089|-70.819|0.34|
+Ellington Field|TX|29.616|-95.170|0.33|
+MCB Camp Smith|HI|21.387|-157.906|0.33|
+NG Martindale - AASF|TX|29.432|-98.380|0.33|
+NG Bog Brook Training Site|ME|44.397|-70.937|0.33|
+Travis Annex 2|CA|38.326|-121.924|0.32|
+Makaha Ridge|HI|22.130|-159.725|0.32|
+Channel Islands ANG Station|CA|34.139|-119.111|0.32|
+Savannah/Hilton Head IAP|GA|32.126|-81.190|0.32|
+US Army Adelphi Laboratory Center|MD|39.033|-76.960|0.32|
+NG Bangor Training Site|ME|44.810|-68.833|0.32|
+USAF Academy Auxiliary Airfield|CO|38.760|-104.301|0.31|
+West Bank|LA|29.949|-90.033|0.31|
+Medical Center Annex|TX|29.460|-98.417|0.31|
+NG River Road Training Site|DE|39.633|-75.607|0.30|
+NAVSUPPACT Annapolis|MD|38.982|-76.484|0.29|
+Detroit Arsenal|MI|42.497|-83.041|0.29|
+NSWC Carderock|MD|38.975|-77.192|0.28|
+Fort Hamilton|US|40.609|-74.029|0.28|
+Chesapeake Bay Detach|MD|38.658|-76.532|0.28|
+NG Auburn Training Site|ME|44.086|-70.283|0.28|
+Martin State Airport|MD|39.332|-76.415|0.27|
+Forbes Field ANG|KS|38.961|-95.681|0.27|
+NG Sea Girt NJ NGTC|NJ|40.124|-74.037|0.27|
+Stinson 5AB Stagefield|AL|31.360|-86.014|0.27|
+NG Kalaeloa|HI|21.319|-158.062|0.27|
+Rickenbacker|OH|39.813|-82.944|0.26|
+FLC Fuel Depot Heckscher|FL|30.400|-81.627|0.26|
+NG Springfield (TS Cp Lincoln)|IL|39.823|-89.671|0.26|
+Brown 4b Stagefield|AL|31.386|-85.972|0.26|
+Upper Yard Annapolis|MD|38.989|-76.494|0.25|
+Des Moines IAP|IA|41.544|-93.666|0.25|
+Newington Defense Fuel Support Point|NH|43.114|-70.815|0.25|
+NG Silver Bell Army Heliport|AZ|32.523|-111.333|0.25|
+Puuloa-Oahu|HI|21.318|-157.988|0.25|
+Kingsley Field Cantonement Site 1|OR|42.160|-121.744|0.25|
+NG Bend Cotef|OR|44.026|-121.128|0.25|
+Duluth IAP|MN|46.845|-92.172|0.24|
+Skelly Stagefield|AL|31.286|-86.130|0.23|
+NG Edgemeade TS Mtn Home|ID|43.144|-115.653|0.23|
+Truax ANGB|WI|43.131|-89.336|0.23|
+Bradley IAP|CT|41.935|-72.701|0.23|
+NG Saginaw|TX|32.855|-97.350|0.23|
+NG Elkins AFRC|WV|38.955|-79.979|0.23|
+Yorktown Fuel Depot|VA|37.216|-76.486|0.23|
+Fort Sheridan|IL|42.210|-87.806|0.22|
+Salt Lake City IAP|UT|40.790|-111.957|0.22|
+W K Kellogg|MI|42.315|-85.252|0.22|
+Pittsburgh IAP (ARS)|PA|40.494|-80.211|0.21|
+Will Rogers World Airport|OK|35.408|-97.612|0.21|
+Naval Research Lab|DC|38.824|-77.023|0.21|
+Toledo/Exp Airport|OH|41.587|-83.792|0.21|
+Det Philadelphia|PA|40.041|-75.095|0.21|
+Birmingham Airport|AL|33.571|-86.754|0.21|
+Great Falls IAP|MT|47.477|-111.365|0.21|
+NAVSUPPACT Monterey|CA|36.597|-121.873|0.21|
+Watervliet Arsenal|NY|42.720|-73.708|0.21|
+Springfield Beckley|OH|39.849|-83.835|0.21|
+Tinker Support Annex|OK|35.404|-97.360|0.21|
+Trumbo Point Annex|FL|24.565|-81.791|0.20|
+Hunt Stagefield|AL|31.380|-85.580|0.20|
+W Silver Spring Complex|WI|43.123|-87.977|0.20|
+Schenectady ANG MAP|NY|42.852|-73.923|0.20|
+Fort Detrick Forest Glen Annex|MD|39.006|-77.055|0.19|
+NG Rickenbacker (MTA)|OH|39.805|-82.951|0.19|
+Yeager Airport|WV|38.373|-81.590|0.19|
+Toth Stagefield|AL|31.229|-85.559|0.19|
+Navy Annex|CA|36.592|-121.861|0.19|
+NAVSUPPFAC Beaufort|SC|32.389|-80.682|0.19|
+Jackson IAP Thompson Field|MS|32.324|-90.083|0.19|
+NG Jackson Bks|LA|29.961|-90.005|0.19|
+NG Rio Rancho TS|NM|35.373|-106.652|0.19|
+Memphis IAP|TN|35.025|-89.967|0.19|
+Aiea|HI|21.374|-157.938|0.18|
+Fort Smith Map|AR|35.341|-94.370|0.18|
+Lincoln Map|NE|40.841|-96.754|0.18|
+NG Camp Williams Tomah MTA|WI|43.928|-90.270|0.18|
+Jacksonville FL Maint|FL|30.405|-81.622|0.18|
+Allen Stagefield|AL|31.231|-85.651|0.18|
+Barnes Map (ANG)|MA|42.169|-72.718|0.17|
+NAVMEDCEN Portsmouth|VA|36.846|-76.308|0.17|
+Gulfport-Biloxi Regional Airport (ANG)|MS|30.411|-89.061|0.17|
+Fort Lesley J McNair|DC|38.867|-77.016|0.17|
+NG Johnson City Gray|TN|36.421|-82.489|0.17|
+NG Springfield AVCRAD (New)|MO|37.253|-93.391|0.17|
+NG Cambridge Springs|PA|41.794|-80.048|0.17|
+NG General Lucius D Clay National Guard Center|GA|33.914|-84.529|0.16|
+NG Training Site|NH|43.278|-71.122|0.16|
+Charlotte/Douglas IAP|NC|35.216|-80.930|0.16|
+Quonset State Airport|RI|41.597|-71.418|0.16|
+Louisville Stagefield|AL|31.816|-85.650|0.16|
+Goldberg Stagefield|AL|31.415|-85.463|0.16|
+NG Williamstown|WV|39.353|-81.442|0.16|
+US Army Garrison Selfridge|MI|42.661|-82.813|0.16|
+Truman Annex|US|24.547|-81.805|0.16|
+NG Hammond Airport|LA|30.523|-90.412|0.16|
+Marine Corps Museum|VA|38.520|-77.365|0.16|
+Tulsa IAP|OK|36.217|-95.875|0.16|
+NG TS BBTS|DE|38.548|-75.063|0.16|
+Waterfront|NJ|40.422|-74.070|0.15|
+Cape Cod Air Station|MA|41.754|-70.539|0.15|
+Highbluff Stagefield|AL|31.151|-85.737|0.15|
+Brooklyn|NY|40.581|-73.882|0.15|
+Capital Airport|IL|39.848|-89.668|0.15|
+Tucson IAP|AZ|32.131|-110.949|0.15|
+NG Las Cruces|NM|32.276|-106.935|0.15|
+Joe Foss Field|SD|43.573|-96.742|0.14|
+NNSY South Gate|VA|36.804|-76.295|0.14|
+NG AASF Byrd Field|VA|37.494|-77.313|0.14|
+SDA Area|VA|36.920|-76.317|0.14|
+Rosecrans MAP (139AG)|MO|39.767|-94.902|0.14|
+Kamokala Ridge|HI|22.039|-159.754|0.14|
+Nashville IAP|TN|36.111|-86.675|0.14|
+Rome Laboratory|NY|43.221|-75.410|0.13|
+NG Bismarck RJB Complex|ND|46.830|-100.720|0.13|
+NG Fort Worth - Shoreview|TX|32.778|-97.459|0.13|
+Francis S Gabreski Airport|NY|40.837|-72.643|0.13|
+NG Camp Rapid|SD|44.080|-103.267|0.13|
+White Bluff|WA|47.703|-117.578|0.13|
+NG Camp Niantic|CT|41.331|-72.188|0.13|
+NG Bremerton|WA|47.553|-122.681|0.13|
+NG Raleigh|NC|35.809|-78.712|0.13|
+NG Camp Withycombe Clackamas|OR|45.412|-122.558|0.13|
+NG McNary Field Salem AASF|OR|44.912|-123.000|0.12|
+NG Lawrenceville|NJ|40.270|-74.745|0.12|
+New Castle Airport|DE|39.687|-75.598|0.12|
+Fresno Yosemite International ANG|CA|36.767|-119.710|0.12|
+Sioux Gateway Airport (ANG)|IA|42.395|-96.373|0.12|
+NG Havre De Grace Military Res|MD|39.533|-76.104|0.12|
+Balboa Hospital|CA|32.726|-117.145|0.12|
+Naval Support Activity Wash|DC|38.874|-76.995|0.12|
+Louisville IAP-Standiford FL Site 1|KY|38.178|-85.724|0.12|
+Rivanna Station|VA|38.155|-78.414|0.12|
+Cusick Survival Training Site|WA|48.452|-117.374|0.12|
+Grand Prairie Reserve Complex|TX|32.740|-96.956|0.12|
+Amphib Base Coronado West|US|32.671|-117.168|0.11|
+Naval Observatory|DC|38.921|-77.067|0.11|
+Former NTC|CA|32.729|-117.221|0.11|
+Fort De Russy|HI|21.282|-157.834|0.11|
+Site 1 Cantonement Area|OH|40.812|-82.518|0.11|
+Hulman Fld|IN|39.454|-87.294|0.11|
+NG RW Shepherd Hope Hull|AL|32.287|-86.395|0.11|
+NG Saint George/FMS 5B|UT|37.034|-113.547|0.11|
+NG Atlanta - Confederate Ave|GA|33.722|-84.359|0.11|
+NG Gulfport AVCRAD|MS|30.416|-89.063|0.10|
+NG SMD|AL|32.406|-86.259|0.10|
+Cheyenne Regional Airport|WY|41.162|-104.821|0.10|
+Harbor Drive|CA|32.725|-117.218|0.10|
+NG Nashville|TN|36.099|-86.759|0.10|
+Gen Mitchell IAP|WI|42.941|-87.888|0.10|
+NG Ayer|MA|42.549|-71.584|0.10|
+NG Lincoln AASF/Readiness Center|NE|40.837|-96.755|0.10|
+US Army Soldier Systems Center Natick|MA|42.290|-71.363|0.10|
+NG Jackson Airport Armory|TN|35.598|-88.913|0.10|
+NSWC Carderock Div|TN|35.087|-90.139|0.10|
+Pillar Point AFS|CA|37.499|-122.498|0.10|
+Montgomery Regional Airport ANGB|AL|32.305|-86.402|0.10|
+Joint Base Charleston Short Stay|SC|33.256|-79.989|0.10|
+NG TS Camp Johnson|VT|44.500|-73.165|0.10|
+NG Mitchell Complex|SD|43.762|-98.044|0.09|
+Camp Morena|CA|32.712|-116.519|0.09|
+Sky Harbor IAP|AZ|33.426|-112.012|0.09|
+Reno Tahoe IAP|NV|39.500|-119.775|0.09|
+NG Bergstrom - (Abia)|TX|30.176|-97.672|0.09|
+NG Helena Aviation RC- AASF- C12|MT|46.608|-111.971|0.09|
+NG Muskogee AFRC|OK|35.660|-95.374|0.09|
+NG Lansing Joint Forces Readiness Center|MI|42.768|-84.571|0.09|
+Los Angeles AFB|CA|33.919|-118.381|0.09|
+NG Camp Hartell|CT|41.942|-72.666|0.09|
+NG Anthony Cometa Complex|NV|36.017|-115.201|0.09|
+NG Sioux Falls Benson Rd Complex|SD|43.589|-96.675|0.09|
+NG Kansas|KS|39.020|-95.683|0.09|
+NG Oklahoma Military Department|OK|35.504|-97.470|0.09|
+NG St Cloud AASF|MN|45.539|-94.056|0.08|
+NG Salina KS Training Center|KS|38.786|-97.639|0.08|
+NG Spring City Readiness Center|PA|40.190|-75.556|0.08|
+Marysville|WA|48.124|-122.171|0.08|
+Ozol Defense Fuel Support Point|CA|38.026|-122.167|0.08|
+NG Collegeville FMS 4|PA|40.215|-75.428|0.08|
+Birch Lake Recreation Annex|AK|64.318|-146.647|0.08|
+NG Baton Rouge AFRC|LA|30.358|-91.141|0.08|
+Tac X Stagefield|AL|31.123|-85.979|0.08|
+Norwalk 2|CA|33.893|-118.070|0.08|
+NG Grand Island AASF/RC|NE|40.962|-98.299|0.08|
+SPAWARS South|US|32.668|-117.241|0.08|
+Kilauea Mil Reserve|HI|19.434|-155.274|0.08|
+NAVPMOSSP Mtn View|CA|37.413|-122.028|0.08|
+GL Camp JPJ|IL|42.300|-87.854|0.08|
+NG Westminster Training Site|VT|43.086|-72.451|0.07|
+Old Town Site 1|CA|32.749|-117.197|0.07|
+NG Indianapolis 38|ID|39.744|-86.228|0.07|
+NG Shelbyville|IN|39.579|-85.811|0.07|
+Charleston Defense Fuel Support Point|SC|32.913|-79.983|0.07|
+Syracuse MCRC|NY|43.100|-76.121|0.07|
+Fort Fisher Recreation Site|NC|33.981|-77.916|0.07|
+Naval Support Activity Orlando|FL|28.584|-81.197|0.06|
+NMIC Suitland|MD|38.849|-76.937|0.06|
+NG Norman CSMS|OK|35.264|-97.480|0.06|
+Elizabeth Rvr Channel|VA|36.866|-76.332|0.06|
+Luke Waste Annex|AZ|33.538|-112.322|0.06|
+Grant Training Annex|WA|47.216|-119.311|0.06|
+NGA Arnold Site|MO|38.416|-90.399|0.05|
+Glenview|IL|42.092|-87.837|0.05|
+NG Oglethorpe Armory|GA|33.617|-84.310|0.05|
+USA Field Station Kunia|HI|21.477|-158.052|0.05|
+St Louis Air Force Station|MO|38.591|-90.208|0.05|
+Bratenahl|OH|41.542|-81.626|0.05|
+NG Macon Readiness Center|GA|32.861|-83.606|0.05|
+Pearl City Annex|HI|21.384|-157.971|0.04|
+Bayview Idaho|ID|47.977|-116.562|0.04|
+Kawaihae Mil Reserve|US|20.032|-155.830|0.04|
+Fort Adams|RI|41.475|-71.340|0.04|
+NSA Saratoga Springs|NY|43.079|-73.821|0.04|
+NG Lane County AFRC FMS 5|OR|44.066|-122.978|0.04|
+NG Hollidaysburg Readiness Center|PA|40.439|-78.415|0.03|
+NG AASF02 Birmingham|AL|33.571|-86.750|0.03|
+Joint Base Charleston North Yard|SC|32.875|-79.970|0.03|
+Lafayette Rvr Complex|VA|36.902|-76.302|0.03|
+Fort Detrick Glen Haven Annex|MD|39.033|-77.042|0.03|
+Arlington Service Ctr|VA|38.868|-77.079|0.03|
+NG Beightler Armory|OH|40.089|-83.067|0.03|
+Nellis Annex|NV|36.238|-115.136|0.03|
+Naval Hospital|FL|24.569|-81.751|0.02|
+Broadway Complex|CA|32.714|-117.172|0.02|
+Scranton AAP|PA|41.404|-75.666|0.02|
+National City|CA|32.672|-117.113|0.02|
+Waianae Kai Military Reservation|HI|21.447|-158.191|0.02|
+NG Cumming|GA|34.224|-84.113|0.02|
+Verona Defense Fuel Support Point|NY|43.127|-75.591|0.02|
+Destin Moreno Point|FL|30.411|-86.499|0.02|
+Fire Fighters School|VA|36.922|-76.323|0.02|
+NNSY St Helena|VA|36.826|-76.289|0.02|
+NG Rosemount NG Armory|MN|44.748|-93.128|0.02|
+Seward Recreation Area|AK|60.133|-149.433|0.02|
+NG Rochester NGA and OMS 2|MN|43.997|-92.432|0.02|
+Grand Forks Defense Fuel Support Point|ND|47.949|-97.086|0.02|
+Jonathan Dickinson Tracking Annex|FL|26.983|-80.107|0.02|
+Long Beach Fuel Complex|CA|33.742|-118.233|0.02|
+Stewart Annex|NY|41.493|-74.094|0.02|
+Gould Island|RI|41.537|-71.345|0.02|
+Dania Beach (Lauderdale)|FL|26.092|-80.110|0.02|
+Santa Cruz Island|CA|33.995|-119.633|0.01|
+NG Duluth NG Armory|MN|46.834|-92.159|0.01|
+NG St Cloud NG Armory|MN|45.565|-94.177|0.01|
+NG New Castle Readiness Center/FMS 9|PA|40.979|-80.325|0.01|
+Los Angeles Air Force Annex No4|CA|33.859|-118.236|0.01|

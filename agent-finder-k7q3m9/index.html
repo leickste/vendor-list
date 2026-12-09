@@ -206,6 +206,22 @@ const placesReady=fetch('places.txt?v=2').then(r=>r.text()).then(t=>{
   SUG=[...CITY.values()].flat().sort((a,b)=>b.n-a.n).map(c=>({c,k:c.city.toLowerCase()}));
 }).catch(()=>{});
 let SUG=[], CTY=[];
+// ---------- military bases ----------
+const MILWORD=/\b(afb|air force|air base|fort|ft|camp|nas|naval|navy|base|jb|jbsa|joint base|mcas|mcb|marine|marines|army|arsenal|depot|navsta|station|ang|reserve)\b/i;
+const EXPAND=[[/\bafb\b/g,'air force base'],[/\bnas\b/g,'naval air station'],[/\bmcb\b/g,'marine corps base'],[/\bmcas\b/g,'marine corps air station'],[/\bjbsa\b/g,'joint base san antonio'],[/\bjb\b/g,'joint base'],[/\bnavsta\b/g,'naval station']];
+const baseNorm=t=>t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\bft\b/g,'fort').replace(/\s+/g,' ').trim();
+let BASES=[];
+const basesReady=fetch('bases.txt?v=1').then(r=>r.text()).then(t=>{
+  BASES=t.split('\n').filter(Boolean).map(l=>{ const [name,st,la,lo,area,al='']=l.split('|');
+    const keys=new Set([name,...al.split(';').filter(Boolean)].map(baseNorm));
+    for(const k of [...keys]){ let e=k; for(const [re,to] of EXPAND) e=e.replace(re,to); keys.add(e); }
+    return {name,st,lat:+la,lng:+lo,area:+area,keys:[...keys].map(k=>k.split(' '))}; });
+}).catch(()=>{});
+// every typed word must be the start of some word in one of the base's names
+function baseMatches(q, st){
+  const toks=baseNorm(q).split(' ').filter(Boolean); if(!toks.length) return [];
+  return BASES.filter(b=>(!st||b.st.toLowerCase().startsWith(st)) && b.keys.some(words=>toks.every(t=>words.some(w=>w.startsWith(t)))));
+}
 const CTYWORD=/\b(county|parish|borough)\b/i;
 // Suggest counties once a later word starts spelling county/parish/borough ("douglas c").
 const CTYSTART=/\S\s+(c(o(u(n(ty?)?)?)?)?|p(a(r(i(sh?)?)?)?)?|b(o(r(o(u(gh?)?)?)?)?)?)\s*(,.*)?$/i;
@@ -217,6 +233,9 @@ function localLookup(q){
   if(!ZIP) return null;
   const zip=q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
   if(zip){ const z=ZIP.get(zip[1]); return z?{lat:z.lat,lng:z.lng,place:z.city}:null; }
+  { const m=q.match(/^(.*?)(?:,\s*([a-z]{2}))?\s*$/i), nm=baseNorm(m[1]), st=(m[2]||'').toUpperCase();
+    const ex=BASES.filter(b=>(!st||b.st===st) && b.keys.some(w=>w.join(' ')===nm)).sort((a,b)=>b.area-a.area);
+    if(ex.length) return {lat:ex[0].lat,lng:ex[0].lng,place:ex[0].name}; }
   if(CTYWORD.test(q)){
     let t=q.toLowerCase().replace(/,/g,' ').replace(/\s+/g,' ').trim(), st=null;
     for(const [name,ab] of Object.entries(STATES)) if(t.endsWith(' '+name)){ st=ab; t=t.slice(0,-name.length-1); break; }
@@ -239,7 +258,7 @@ function localLookup(q){
   return null;
 }
 async function geocode(q){
-  await Promise.race([Promise.all([placesReady,countiesReady]), new Promise(r=>setTimeout(r,4000))]);
+  await Promise.race([Promise.all([placesReady,countiesReady,basesReady]), new Promise(r=>setTimeout(r,4000))]);
   const hit=localLookup(q);
   if(hit) return hit;
   const zip = q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
@@ -292,6 +311,14 @@ function suggest(){
         if(sugItems.length>=25) break;
       }
       }
+    }
+  }
+  // military bases: on top when a military word is typed (afb, fort, camp, nas...), or when no town/county matches
+  if(q.length>=3 && !/^\d/.test(q) && BASES.length){
+    const parts=q.split(','), st=(parts[1]||'').trim();
+    if(MILWORD.test(q) || (!sugItems.length && q.length>=4)){
+      const bm=baseMatches(parts[0], st).sort((a,b)=>b.area-a.area).slice(0,12).map(b=>({label:b.name, sub:'Base · '+b.st, value:`${b.name}, ${b.st}`}));
+      if(bm.length) sugItems=bm.concat(sugItems).slice(0,25);
     }
   }
   // agent names on top, only when the typing clearly looks like one of their names
