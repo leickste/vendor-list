@@ -406,7 +406,7 @@ $('f').addEventListener('submit', async e => {
 });
 
 // ---------- load data ----------
-fetch('agents.json?v=8').then(r => r.json()).then(d => {
+fetch('agents.json?v=9').then(r => r.json()).then(d => {
   shapes = d.features.map(f => ({...f.properties, ring: f.geometry.coordinates[0]}));
   if (shapes.some(s => s.phone)) $('reqWrap').classList.remove('hide');
   const n = new Set(shapes.map(s => s.name)).size;
