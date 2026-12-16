@@ -221,7 +221,7 @@ const basesReady=fetch('bases.txt?v=1').then(r=>r.text()).then(t=>{
 // every typed word must be the start of some word in one of the base's names
 function baseMatches(q, st){
   const toks=baseNorm(q).split(' ').filter(Boolean); if(!toks.length) return [];
-  return BASES.filter(b=>(!st||b.st.toLowerCase().startsWith(st)) && b.keys.some(words=>toks.every(t=>words.some(w=>w.startsWith(t)))));
+  return BASES.filter(b=>stMatch(st,b.st) && b.keys.some(words=>toks.every(t=>words.some(w=>w.startsWith(t)))));
 }
 const CTYWORD=/\b(county|parish|borough)\b/i;
 // Suggest counties once a later word starts spelling county/parish/borough ("douglas c").
@@ -256,6 +256,14 @@ function localLookup(q){
     const c=list.reduce((a,b)=>b.n>a.n?b:a);
     return {lat:c.lat,lng:c.lng,place:c.city};
   }
+  // partial state names ("omaha neb", "wichita kan")
+  for(const [nm,spec] of splitQ(q.toLowerCase().trim())){
+    if(!spec) continue;
+    for(const k of [nm.trim(), norm(nm)]){
+      const list=(CITY.get(k)||[]).filter(c=>stMatch(spec,c.st));
+      if(list.length){ const c=list.reduce((a,b)=>b.n>a.n?b:a); return {lat:c.lat,lng:c.lng,place:c.city}; }
+    }
+  }
   return null;
 }
 async function geocode(q){
@@ -277,12 +285,18 @@ async function geocode(q){
 // ---------- suggestions while typing ----------
 let sugItems=[], sugOn=-1;
 // "wichita kansas", "wichita ks", "wichita, ks" -> [name, stateAbbrPrefix]
+// State part of a query: "ne", "neb", "nebraska", "north car" all work.
+const ABNAME=Object.fromEntries(Object.entries(STATES).map(([n,a])=>[a,n]));
+function stMatch(spec, ab){ if(!spec) return true; spec=spec.toLowerCase().replace(/\./g,'').trim(); return ab.toLowerCase().startsWith(spec) || (spec.length>=3 && (ABNAME[ab]||'').startsWith(spec)); }
+const isStateSpec=t=>(t.length===2 && ABBR.has(t.toUpperCase())) || (t.length>=3 && Object.keys(STATES).some(n=>n.startsWith(t)));
+// "wichita kansas", "omaha neb", "wichita, ks" -> readings of [name, stateSpec]
 function splitQ(q){
-  if(q.includes(',')){ const [n,st='']=q.split(',').map(x=>x.trim()); return [[n, STATES[st]?STATES[st].toLowerCase():st]]; }
-  const out=[];
-  for(const [name,ab] of Object.entries(STATES)) if(q.endsWith(' '+name)){ out.push([q.slice(0,-name.length-1).trim(), ab.toLowerCase()]); break; }
-  const m=q.match(/^(.+)\s([a-z]{2})$/); if(m&&ABBR.has(m[2].toUpperCase())) out.push([m[1].trim(), m[2]]);
+  q=q.replace(/\./g,'');
+  if(q.includes(',')){ const [n,st='']=q.split(',').map(x=>x.trim()); return [[n, st]]; }
+  const out=[], w=q.split(' ');
+  for(const k of [2,1]) if(w.length>k){ const tail=w.slice(-k).join(' '); if(isStateSpec(tail)) out.push([w.slice(0,-k).join(' '), tail]); }
   out.push([q,'']);
+  if(w.length>1) out.push([w.slice(0,-1).join(' '),'']); // still typing a state: keep showing the town
   return out;
 }
 function suggest(){
@@ -294,21 +308,21 @@ function suggest(){
     } else if(CTYSTART.test(q) || CTYWORD.test(q)){
       for(const [name,st] of splitQ(q)){ if(sugItems.length) break;
       for(const c of CTY){
-        if(c.k.startsWith(name) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.name, sub:c.st, value:`${c.name}, ${c.st}`});
+        if(c.k.startsWith(name) && stMatch(st,c.st)) sugItems.push({label:c.name, sub:c.st, value:`${c.name}, ${c.st}`});
         if(sugItems.length>=25) break;
       }
       // then any towns that also match (e.g. "san c" -> San Clemente)
       const alt=norm(name.replace(/\./g,''));
       for(const {c,k} of SUG){
         if(sugItems.length>=25) break;
-        if((k.startsWith(name)||k.startsWith(alt)) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
+        if((k.startsWith(name)||k.startsWith(alt)) && stMatch(st,c.st)) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
       }
       }
     } else {
       for(let [name,st] of splitQ(q)){ if(sugItems.length) break;
       name=name.replace(/\./g,''); const alt=norm(name);
       for(const {c,k} of SUG){
-        if((k.startsWith(name)||k.startsWith(alt)) && (!st || c.st.toLowerCase().startsWith(st))) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
+        if((k.startsWith(name)||k.startsWith(alt)) && stMatch(st,c.st)) sugItems.push({label:c.city, sub:c.st, value:`${c.city}, ${c.st}`});
         if(sugItems.length>=25) break;
       }
       }
