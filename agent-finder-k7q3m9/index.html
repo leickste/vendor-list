@@ -234,9 +234,10 @@ function localLookup(q){
   if(!ZIP) return null;
   const zip=q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
   if(zip){ const z=ZIP.get(zip[1]); return z?{lat:z.lat,lng:z.lng,place:z.city}:null; }
-  { const m=q.match(/^(.*?)(?:,\s*([a-z]{2}))?\s*$/i), nm=baseNorm(m[1]), st=(m[2]||'').toUpperCase();
+  const baseHit=()=>{ const m=q.match(/^(.*?)(?:,\s*([a-z]{2}))?\s*$/i), nm=baseNorm(m[1]), st=(m[2]||'').toUpperCase();
     const ex=BASES.filter(b=>(!st||b.st===st) && b.keys.some(w=>w.join(' ')===nm)).sort((a,b)=>b.area-a.area);
-    if(ex.length) return {lat:ex[0].lat,lng:ex[0].lng,place:ex[0].name}; }
+    return ex.length? {lat:ex[0].lat,lng:ex[0].lng,place:ex[0].name}:null; };
+  if(MILWORD.test(q)){ const b=baseHit(); if(b) return b; }
   if(CTYWORD.test(q)){
     let t=q.toLowerCase().replace(/,/g,' ').replace(/\s+/g,' ').trim(), st=null;
     for(const [name,ab] of Object.entries(STATES)) if(t.endsWith(' '+name)){ st=ab; t=t.slice(0,-name.length-1); break; }
@@ -256,6 +257,7 @@ function localLookup(q){
     const c=list.reduce((a,b)=>b.n>a.n?b:a);
     return {lat:c.lat,lng:c.lng,place:c.city};
   }
+  { const b=baseHit(); if(b) return b; }
   // partial state names ("omaha neb", "wichita kan")
   for(const [nm,spec] of splitQ(q.toLowerCase().trim())){
     if(!spec) continue;
