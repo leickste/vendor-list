@@ -187,7 +187,13 @@ function drawMap(lat, lng, hits){
   pin = L.circleMarker([lat, lng], {radius:7, color:'#fff', weight:2, fillColor:'#d6322b', fillOpacity:1}).addTo(map);
   const b = L.latLngBounds([[lat, lng]]);
   hits.forEach(h => h.ring.forEach(([x, y]) => b.extend([y, x])));
-  map.fitBounds(b.pad(0.25), {maxZoom: 10});
+  // Mirror the box around the search dot so the dot lands in the center
+  // while every highlighted area still fits on screen.
+  const dLat = Math.max(Math.abs(b.getNorth() - lat), Math.abs(lat - b.getSouth()), 0.05);
+  const dLng = Math.max(Math.abs(b.getEast() - lng), Math.abs(lng - b.getWest()), 0.05);
+  const c = L.latLngBounds([[lat - dLat, lng - dLng], [lat + dLat, lng + dLng]]);
+  map.fitBounds(c.pad(0.15), {maxZoom: 10, animate: false});
+  map.setView([lat, lng], map.getZoom(), {animate: false});
 }
 
 // ---------- geocoding: built-in US city/ZIP list first, OpenStreetMap as backup ----------
