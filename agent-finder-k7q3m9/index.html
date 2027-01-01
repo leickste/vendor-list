@@ -44,6 +44,7 @@ button,.btn{font:600 15px Outfit,system-ui,sans-serif;min-height:44px;padding:10
 #sug{list-style:none;margin:4px 0 0;padding:4px 0;max-height:min(272px,45vh);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(20,33,61,.12)}
 #sug li{padding:11px 14px;cursor:pointer;font-size:16px}
 #sug li small{color:var(--muted);margin-left:6px}
+#sug li .rel{float:right;margin-left:8px;vertical-align:0}
 #sug li.on,#sug li:hover{background:var(--cream)}
 .sbox{position:relative}
 .sbox #sug{position:absolute;left:0;right:0;top:100%;z-index:1000}
@@ -359,11 +360,11 @@ function suggest(){
       const places=sugItems;
       const two=/\s/.test(q);
       // single word: only show agents when no town/county starts the same way
-      if(two || !places.length) sugItems=am.map(n=>({label:n, sub:'Agent · '+(shapes.find(s=>s.name===n).area.split(',')[0]), value:n})).concat(places).slice(0,25);
+      if(two || !places.length) sugItems=am.map(n=>({label:n, sub:'Agent · '+(shapes.find(s=>s.name===n).area.split(',')[0]), value:n, agent:n})).concat(places).slice(0,25);
     }
   }
   const ul=$('sug');
-  ul.innerHTML=sugItems.map((it,i)=>`<li role="option" data-i="${i}">${esc(it.label)}<small>${esc(it.sub)}</small></li>`).join('');
+  ul.innerHTML=sugItems.map((it,i)=>`<li role="option" data-i="${i}">${esc(it.label)}<small>${esc(it.sub)}</small>${it.agent?relChip(it.agent):''}</li>`).join('');
   ul.classList.toggle('hide', !sugItems.length);
 }
 function pick(i){ const it=sugItems[i]; if(!it) return; $('q').value=it.value; $('clr').classList.remove('hide'); hideSug(); $('f').requestSubmit(); }
