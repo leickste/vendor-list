@@ -240,7 +240,7 @@ const CTYSTART=/\S\s+(c(o(u(n(ty?)?)?)?)?|p(a(r(i(sh?)?)?)?)?|b(o(r(o(u(gh?)?)?)
 const countiesReady=fetch('counties.txt?v=1').then(r=>r.text()).then(t=>{
   CTY=t.split('\n').filter(Boolean).map(l=>{ const [name,st,la,lo]=l.split('|'); return {name,st,lat:+la,lng:+lo,k:name.toLowerCase()}; });
 }).catch(()=>{});
-const norm=s=>s.toLowerCase().replace(/\./g,'').replace(/^(st|saint|ft|fort|mt|mount)\s/,m=>({'st ':'saint ','ft ':'fort ','mt ':'mount '}[m]||m)).replace(/\s+/g,' ').trim();
+const norm=s=>s.toLowerCase().replace(/\./g,'').replace(/^(st|ft|mt)$/,m=>m+' ').replace(/^(st|saint|ft|fort|mt|mount)\s/,m=>({'st ':'saint ','ft ':'fort ','mt ':'mount '}[m]||m)).replace(/\s+/g,' ').trim();
 function localLookup(q){
   if(!ZIP) return null;
   const zip=q.match(/^\s*(\d{5})(?:-\d{4})?\s*$/);
@@ -307,7 +307,7 @@ function splitQ(q){
   q=q.replace(/\./g,'');
   if(q.includes(',')){ const [n,st='']=q.split(',').map(x=>x.trim()); return [[n, st]]; }
   const out=[], w=q.split(' ');
-  for(const k of [2,1]) if(w.length>k){ const tail=w.slice(-k).join(' '); if(isStateSpec(tail)) out.push([w.slice(0,-k).join(' '), tail]); }
+  for(const k of [2,1]) if(w.length>k){ const tail=w.slice(-k).join(' '); const head=w.slice(0,-k).join(' '); if(isStateSpec(tail) && !/^(st|saint|ft|fort|mt|mount)$/.test(head)) out.push([head, tail]); }
   out.push([q,'']);
   if(w.length>1) out.push([w.slice(0,-1).join(' '),'']); // still typing a state: keep showing the town
   return out;
