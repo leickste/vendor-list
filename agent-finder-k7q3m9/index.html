@@ -34,6 +34,7 @@ button,.btn{font:600 15px Outfit,system-ui,sans-serif;min-height:44px;padding:10
 .card h2{font:500 20px/1.2 Fraunces,Georgia,serif;margin:0 0 2px}
 .area{color:var(--muted);font-size:15px}
 .note{font-size:13px;color:var(--gold-ink);margin-top:2px}
+.rel{display:inline-block;vertical-align:3px;margin-left:8px;padding:2px 10px;border-radius:999px;font:500 12px/1.4 system-ui,sans-serif;color:#202124;white-space:nowrap}
 .dist{float:right;font-weight:600;color:var(--navy);font-size:15px;margin-left:8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .acts .btn{background:var(--navy);color:#fff;flex:1 1 30%}
@@ -109,6 +110,10 @@ function milesToEdge(pt, ring){ // straight-line miles to nearest edge
 // ---------- text templates ----------
 const firstName = n => n.includes(' + ') ? n.split(' ').slice(0, -1).join(' ') : n.split(' ')[0];
 const fmtPhone = p => p.length === 10 ? `${p.slice(0,3)}-${p.slice(3,6)}-${p.slice(6)}` : p;
+let rel = {};
+const RELC = {'Reached Out':'#ffeab2','Connected':'#c6ddf7','My People':'#b5e0cc','Just Coverage':'#e0e0e0'};
+function relChip(n){ const r = rel[n]; return r ? `<span class="rel" style="background:${RELC[r]||'#e0e0e0'}">${esc(r)}</span>` : ''; }
+fetch('rel.json?v=1').then(r => r.json()).then(d => { rel = d; }).catch(() => {});
 function directText(a, place){ return `Here's my ${place} agent: ${a.name}, ${fmtPhone(a.phone)}`; }
 function introText(a, place){
   const req = $('req').value.trim(), fn = firstName(a.name);
@@ -135,7 +140,7 @@ function card(a, place, miles){
   const has = !!a.phone, i = shapes.indexOf(a);
   return `<div class="card">
     ${miles != null ? `<span class="dist">${miles < 1 ? '<1' : Math.round(miles)} mi</span>` : ''}
-    <h2>${esc(a.name)}</h2>
+    <h2>${esc(a.name)}${relChip(a.name)}</h2>
     <div class="area">Covers ${esc(a.area || 'area not named')}</div>
     ${a.notes ? `<div class="note">${esc(a.notes)}</div>` : ''}
     ${has ? `<div class="phone">${esc(fmtPhone(a.phone))}</div>
